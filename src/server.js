@@ -1,10 +1,16 @@
 import express from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import pool from './db/index.js';
 import customerRouter from './routes/customers.js';
 import siteRouter from './routes/sites.js';
 import elevatorsRouter from './routes/elevators.js';
 import taskRouter from './routes/tasks.js';
 import ticketRouter from './routes/tickets.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -27,6 +33,19 @@ app.get('/api/health', async (req, res) => {
                   }
                   });
 
-                  app.listen(PORT, () => {
-                    console.log(`Server running on port ${PORT}`);
-                    });
+                  async function initDB() {
+                    try {
+                        const schema = fs.readFileSync(path.join(__dirname, 'db', 'schema.sql'), 'utf8');
+                            await pool.query(schema);
+                                console.log('Database schema ready');
+                                  } catch (err) {
+                                      console.error('Schema init error:', err.message);
+                                        }
+                                        }
+
+                                        initDB().then(() => {
+                                          app.listen(PORT, () => {
+                                              console.log(`Server running on port ${PORT}`);
+                                                });
+                                                });
+                                                

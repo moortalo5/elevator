@@ -386,8 +386,21 @@
       if (!confirm('متأكد من حذف ' + label + '؟')) return;
       const res = await apiFetch(endpoint + '/' + id, { method: 'DELETE' });
       const data = await res.json();
-      if (res.ok) { reloadFn(); }
-      else { alert(data.error || 'تعذر الحذف'); }
+      if (res.ok) {
+        loadAll();
+      } else if (res.status === 409 && data.has_related) {
+        const confirmAll = confirm(
+          data.error + '.\n\nهل تريد حذفه نهائياً مع جميع مواقعه ومصاعده وبلاغاته؟'
+        );
+        if (!confirmAll) return;
+        const res2 = await apiFetch(endpoint + '/' + id + '?cascade=true', { method: 'DELETE' });
+        const data2 = await res2.json();
+        if (res2.ok) { loadAll(); }
+        else { alert(data2.error || 'تعذر الحذف'); }
+      } else {
+        alert(data.error || 'تعذر الحذف');
+      }
+    }
     }
 
     async function loadCustomers() {

@@ -42,6 +42,34 @@ app.get('/api/health', async (req, res) => {
                         const schema = fs.readFileSync(path.join(__dirname, 'db', 'schema.sql'), 'utf8');
                             await pool.query(schema);
                             await pool.query('ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash VARCHAR(255);');
+                            // 1) جدول الشركات وعدد المقاعد وحالة الاشتراك
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS companies (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        max_seats INTEGER DEFAULT 5,
+        subscription_status VARCHAR(30) DEFAULT 'trial',
+        expires_at TIMESTAMP DEFAULT (CURRENT_TIMESTAMP + INTERVAL '30 days'),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+
+    // 2) إضافة شركة افتراضية أولى لربط أي بيانات قديمة بها
+    await pool.query(`
+      INSERT INTO companies (id, name, max_seats, subscription_status)
+      VALUES (1, 'الشركة الرئيسية', 5, 'active')
+      ON CONFLICT (id) DO NOTHING;
+    `);
+    await pool.query(`
+      SELECT setval(pg_get_serial_sequence('companies', 'id'), GREATEST((SELECT COALESCE(MAX(id), 1) FROM companies), 1));
+    `);
+
+    // 3) إضافة company_id لكل الجداول الأساسية بدون حذف البيانات القديمة
+    const tables = ['users', 'customers', 'sites', 'elevators', 'elevator_tasks', 'maintenance_tickets', 'spare_parts'];
+    for (const tbl of tables) {
+      await pool.query(`ALTER TABLE ${tbl} ADD COLUMN IF NOT EXISTS company_id INTEGER REFERENCES companies(id);`);
+      await pool.query(`UPDATE ${tbl} SET company_id = 1 WHERE company_id IS NULL;`);
+    }
                                 console.log('Database schema ready');
                                   } catch (err) {
                                       console.error('Schema init error:', err.message);

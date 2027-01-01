@@ -29,6 +29,8 @@
     button:active { opacity: 0.85; }
     .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 6px; margin-top: 6px; }
     .btn-green { background: #16a34a; }
+    .btn-warn { background: #d97706; }
+    .btn-gray { background: #64748b; }
     .btn-del { width: auto; background: #ef4444; margin-top: 0; padding: 7px 12px; font-size: 12px; border-radius: 6px; flex-shrink: 0; }
     .link-btn { background: none; color: #2563eb; font-size: 13px; margin-top: 8px; padding: 6px; }
     .item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
@@ -51,6 +53,12 @@
     .msg.err { color: #dc2626; }
     .hidden { display: none !important; }
     .ticket-actions { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: flex-end; justify-content: center; z-index: 100; padding: 14px; }
+    .modal-box { background: #fff; border-radius: 16px; padding: 18px; width: 100%; max-width: 480px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal-box h3 { font-size: 16px; margin-bottom: 6px; color: #0f172a; }
+    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 12px; line-height: 1.5; }
+    .modal-box button { margin-bottom: 8px; font-size: 13px; }
+    .modal-box button:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -194,12 +202,24 @@
   </main>
 
   <nav id="appNav" class="hidden">
-    <button class="active" onclick="showTab('customers', this)">العملاء</button>
-    <button onclick="showTab('sites', this)">المواقع</button>
-    <button onclick="showTab('elevators', this)">المصاعد</button>
-    <button onclick="showTab('tickets', this)">البلاغات</button>
+    <button id="nav-customers" class="active" onclick="showTab('customers', this)">العملاء</button>
+    <button id="nav-sites" onclick="showTab('sites', this)">المواقع</button>
+    <button id="nav-elevators" onclick="showTab('elevators', this)">المصاعد</button>
+    <button id="nav-tickets" onclick="showTab('tickets', this)">البلاغات</button>
     <button id="teamTabBtn" class="hidden" onclick="showTab('team', this)">الفريق</button>
   </nav>
+
+  <!-- نافذة خيارات حذف العميل -->
+  <div id="deleteModal" class="modal-bg hidden" onclick="closeDeleteModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3>العميل مرتبط بمواقع مسجّلة</h3>
+      <p id="deleteModalText">اختر كيف تريد المتابعة:</p>
+      <button class="btn-warn" onclick="confirmCustomerDelete('detach')">حذف العميل فقط (وترك المواقع والمصاعد)</button>
+      <button style="background:#dc2626;" onclick="confirmCustomerDelete('cascade')">حذف العميل + كل مواقعه ومصاعده وبلاغاته</button>
+      <button onclick="goToSitesToDelete()">فتح صفحة «المواقع» لاختيار ما أريد حذفه</button>
+      <button class="btn-gray" onclick="closeDeleteModal()">إلغاء</button>
+    </div>
+  </div>
 
   <script>
     const ROLE_LABELS = {
@@ -219,6 +239,7 @@
     };
     let isRegister = false;
     let cachedMembers = [];
+    let pendingDeleteCustomerId = null;
 
     function getAuth() {
       const token = localStorage.getItem('elevator_token');
@@ -382,25 +403,44 @@
       else { setMsg('m-msg', data.error || 'حصل خطأ', false); }
     }
 
+    function openDeleteModal(customerId, sitesCount) {
+      pendingDeleteCustomerId = customerId;
+      document.getElementById('deleteModalText').textContent =
+        `هذا العميل مرتبط بـ ${sitesCount || ''} موقع مسجّل. اختر الإجراء المناسب:`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteCustomerId = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    async function confirmCustomerDelete(mode) {
+      if (!pendingDeleteCustomerId) return;
+      const id = pendingDeleteCustomerId;
+      closeDeleteModal();
+      const res = await apiFetch('/api/customers/' + id + '?mode=' + mode, { method: 'DELETE' });
+      const data = await res.json();
+      if (res.ok) { loadAll(); }
+      else { alert(data.error || 'تعذر الحذف'); }
+    }
+
+    function goToSitesToDelete() {
+      closeDeleteModal();
+      showTab('sites', document.getElementById('nav-sites'));
+    }
+
     async function deleteItem(endpoint, id, label, reloadFn) {
       if (!confirm('متأكد من حذف ' + label + '؟')) return;
       const res = await apiFetch(endpoint + '/' + id, { method: 'DELETE' });
       const data = await res.json();
       if (res.ok) {
         loadAll();
-      } else if (res.status === 409 && data.has_related) {
-        const confirmAll = confirm(
-          data.error + '.\n\nهل تريد حذفه نهائياً مع جميع مواقعه ومصاعده وبلاغاته؟'
-        );
-        if (!confirmAll) return;
-        const res2 = await apiFetch(endpoint + '/' + id + '?cascade=true', { method: 'DELETE' });
-        const data2 = await res2.json();
-        if (res2.ok) { loadAll(); }
-        else { alert(data2.error || 'تعذر الحذف'); }
+      } else if (res.status === 409 && data.has_related && endpoint === '/api/customers') {
+        openDeleteModal(id, data.sites_count);
       } else {
         alert(data.error || 'تعذر الحذف');
       }
-    }
     }
 
     async function loadCustomers() {

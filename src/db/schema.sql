@@ -64,4 +64,3 @@ CREATE TABLE IF NOT EXISTS users (
                                                                                         quantity INTEGER NOT NULL
                                                                                         );
                                                                                         
-)

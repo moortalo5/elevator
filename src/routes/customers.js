@@ -30,7 +30,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.delete('/:id', requireRole('owner', 'manager'), async (req, res) => {
+router.delete('/:id', requireRole('owner', 'admin', 'manager'), async (req, res) => {
   try {
     const result = await pool.query(
       'DELETE FROM customers WHERE id = $1 AND company_id = $2 RETURNING id',

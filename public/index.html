@@ -28,9 +28,11 @@
     button:active { opacity: 0.85; }
     .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 6px; margin-top: 6px; }
     .btn-green { background: #16a34a; }
+    .btn-del { width: auto; background: #ef4444; margin-top: 0; padding: 7px 12px; font-size: 12px; border-radius: 6px; }
     .link-btn { background: none; color: #2563eb; font-size: 13px; margin-top: 8px; padding: 6px; }
     .item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
     .item:last-child { border-bottom: none; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .item-title { font-weight: 600; font-size: 15px; }
     .item-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; background: #e2e8f0; color: #334155; margin-top: 4px; margin-left: 4px; }
@@ -384,10 +386,14 @@
       const sel = document.getElementById('s-customer');
       sel.innerHTML = '<option value="">اختر العميل</option>' +
         rows.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      const canDelete = isManager(getAuth()?.user);
       document.getElementById('c-list').innerHTML = rows.length ? rows.map(c => `
-        <div class="item">
-          <div class="item-title">${c.name}</div>
-          <div class="item-sub">${c.phone || ''} ${c.email ? '• ' + c.email : ''}</div>
+        <div class="item item-row">
+          <div>
+            <div class="item-title">${c.name}</div>
+            <div class="item-sub">${c.phone || ''} ${c.email ? '• ' + c.email : ''}</div>
+          </div>
+          ${canDelete ? `<button class="btn-del" onclick="deleteCustomer(${c.id})">حذف</button>` : ''}
         </div>`).join('') : '<div class="empty">لا يوجد عملاء بعد</div>';
     }
 
@@ -403,6 +409,14 @@
       });
       if (res.ok) { e.target.reset(); setMsg('c-msg', 'تم حفظ العميل بنجاح', true); loadCustomers(); }
       else { setMsg('c-msg', 'حصل خطأ في الحفظ', false); }
+    }
+
+    async function deleteCustomer(id) {
+      if (!confirm('متأكد من حذف هذا العميل؟')) return;
+      const res = await apiFetch('/api/customers/' + id, { method: 'DELETE' });
+      const data = await res.json();
+      if (res.ok) { loadCustomers(); }
+      else { alert(data.error || 'تعذر الحذف'); }
     }
 
     async function loadSites() {

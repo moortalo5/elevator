@@ -23,16 +23,17 @@
     .section.active { display: block; }
     .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .card h2 { font-size: 15px; margin-bottom: 10px; color: #1e293b; }
+    label.field-label { display: block; font-size: 12px; color: #475569; margin-bottom: 4px; }
     input, textarea, select { width: 100%; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
     button { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
     button:active { opacity: 0.85; }
     .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 6px; margin-top: 6px; }
     .btn-green { background: #16a34a; }
-    .btn-del { width: auto; background: #ef4444; margin-top: 0; padding: 7px 12px; font-size: 12px; border-radius: 6px; }
+    .btn-del { width: auto; background: #ef4444; margin-top: 0; padding: 7px 12px; font-size: 12px; border-radius: 6px; flex-shrink: 0; }
     .link-btn { background: none; color: #2563eb; font-size: 13px; margin-top: 8px; padding: 6px; }
     .item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
     .item:last-child { border-bottom: none; }
-    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .item-title { font-weight: 600; font-size: 15px; }
     .item-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; background: #e2e8f0; color: #334155; margin-top: 4px; margin-left: 4px; }
@@ -120,21 +121,22 @@
       </div>
     </section>
 
-    <!-- المصاعد -->
+    <!-- المصاعد (إضافة مصعد صيانة) -->
     <section id="elevators" class="section">
       <div class="card">
-        <h2>إضافة مصعد</h2>
+        <h2>إضافة مصعد صيانة</h2>
         <form onsubmit="addElevator(event)">
-          <select id="e-site" required><option value="">اختر الموقع</option></select>
-          <input id="e-serial" placeholder="الرقم التسلسلي (Serial)" required />
-          <input id="e-model" placeholder="الموديل" />
+          <select id="e-site"><option value="">اختر الموقع (اختياري)</option></select>
+          <input id="e-address" placeholder="العنوان" required />
+          <input id="e-phone" placeholder="رقم هاتف العميل" type="tel" required />
+          <label class="field-label" for="e-date">موعد الصيانة</label>
           <input id="e-date" type="date" />
-          <button type="submit">حفظ المصعد</button>
+          <button type="submit">حفظ مصعد الصيانة</button>
           <div id="e-msg" class="msg"></div>
         </form>
       </div>
       <div class="card">
-        <h2>قائمة المصاعد</h2>
+        <h2>قائمة مصاعد الصيانة</h2>
         <div id="e-list" class="empty">لا توجد مصاعد بعد</div>
       </div>
     </section>
@@ -144,7 +146,7 @@
       <div class="card">
         <h2>تسجيل وإسناد بلاغ صيانة</h2>
         <form onsubmit="addTicket(event)">
-          <select id="t-elevator" required><option value="">اختر المصعد</option></select>
+          <select id="t-elevator"><option value="">اختر المصعد (اختياري)</option></select>
           <input id="t-title" placeholder="عنوان العطل / البلاغ" required />
           <textarea id="t-desc" placeholder="تفاصيل المشكلة" rows="2"></textarea>
           <select id="t-priority">
@@ -380,6 +382,14 @@
       else { setMsg('m-msg', data.error || 'حصل خطأ', false); }
     }
 
+    async function deleteItem(endpoint, id, label, reloadFn) {
+      if (!confirm('متأكد من حذف ' + label + '؟')) return;
+      const res = await apiFetch(endpoint + '/' + id, { method: 'DELETE' });
+      const data = await res.json();
+      if (res.ok) { reloadFn(); }
+      else { alert(data.error || 'تعذر الحذف'); }
+    }
+
     async function loadCustomers() {
       const res = await apiFetch('/api/customers');
       const rows = await res.json();
@@ -393,7 +403,7 @@
             <div class="item-title">${c.name}</div>
             <div class="item-sub">${c.phone || ''} ${c.email ? '• ' + c.email : ''}</div>
           </div>
-          ${canDelete ? `<button class="btn-del" onclick="deleteCustomer(${c.id})">حذف</button>` : ''}
+          ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/customers', ${c.id}, 'هذا العميل', loadCustomers)">حذف</button>` : ''}
         </div>`).join('') : '<div class="empty">لا يوجد عملاء بعد</div>';
     }
 
@@ -411,24 +421,20 @@
       else { setMsg('c-msg', 'حصل خطأ في الحفظ', false); }
     }
 
-    async function deleteCustomer(id) {
-      if (!confirm('متأكد من حذف هذا العميل؟')) return;
-      const res = await apiFetch('/api/customers/' + id, { method: 'DELETE' });
-      const data = await res.json();
-      if (res.ok) { loadCustomers(); }
-      else { alert(data.error || 'تعذر الحذف'); }
-    }
-
     async function loadSites() {
       const res = await apiFetch('/api/sites');
       const rows = await res.json();
       const sel = document.getElementById('e-site');
-      sel.innerHTML = '<option value="">اختر الموقع</option>' +
+      sel.innerHTML = '<option value="">اختر الموقع (اختياري)</option>' +
         rows.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      const canDelete = isManager(getAuth()?.user);
       document.getElementById('s-list').innerHTML = rows.length ? rows.map(s => `
-        <div class="item">
-          <div class="item-title">${s.name}</div>
-          <div class="item-sub">${s.address || ''}</div>
+        <div class="item item-row">
+          <div>
+            <div class="item-title">${s.name}</div>
+            <div class="item-sub">${s.address || ''}</div>
+          </div>
+          ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/sites', ${s.id}, 'هذا الموقع', loadSites)">حذف</button>` : ''}
         </div>`).join('') : '<div class="empty">لا توجد مواقع بعد</div>';
     }
 
@@ -450,37 +456,52 @@
       const res = await apiFetch('/api/elevators');
       const rows = await res.json();
       const sel = document.getElementById('t-elevator');
-      sel.innerHTML = '<option value="">اختر المصعد</option>' +
-        rows.map(el => `<option value="${el.id}">${el.serial_number} (${el.model || ''})</option>`).join('');
-      document.getElementById('e-list').innerHTML = rows.length ? rows.map(el => `
-        <div class="item">
-          <div class="item-title">${el.serial_number}</div>
-          <div class="item-sub">${el.model || ''} • الحالة: ${el.status}</div>
-        </div>`).join('') : '<div class="empty">لا توجد مصاعد بعد</div>';
+      sel.innerHTML = '<option value="">اختر المصعد (اختياري)</option>' +
+        rows.map(el => `<option value="${el.id}">${el.address || el.serial_number || 'مصعد #' + el.id}</option>`).join('');
+      const canDelete = isManager(getAuth()?.user);
+      document.getElementById('e-list').innerHTML = rows.length ? rows.map(el => {
+        const mDate = el.maintenance_date ? new Date(el.maintenance_date).toLocaleDateString('ar-EG') : 'غير محدد';
+        return `
+        <div class="item item-row">
+          <div>
+            <div class="item-title">${el.address || el.serial_number || 'مصعد بدون عنوان'}</div>
+            <div class="item-sub">هاتف العميل: ${el.client_phone || '—'}</div>
+            <span class="badge warn">موعد الصيانة: ${mDate}</span>
+          </div>
+          ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/elevators', ${el.id}, 'هذا المصعد', loadElevators)">حذف</button>` : ''}
+        </div>`;
+      }).join('') : '<div class="empty">لا توجد مصاعد بعد</div>';
     }
 
     async function addElevator(e) {
       e.preventDefault();
+      const siteVal = document.getElementById('e-site').value;
       const res = await apiFetch('/api/elevators', {
         method: 'POST',
         body: JSON.stringify({
-          site_id: Number(document.getElementById('e-site').value),
-          serial_number: document.getElementById('e-serial').value,
-          model: document.getElementById('e-model').value,
-          install_date: document.getElementById('e-date').value || null
+          site_id: siteVal ? Number(siteVal) : null,
+          address: document.getElementById('e-address').value,
+          client_phone: document.getElementById('e-phone').value,
+          maintenance_date: document.getElementById('e-date').value || null
         })
       });
-      if (res.ok) { e.target.reset(); setMsg('e-msg', 'تم حفظ المصعد بنجاح', true); loadElevators(); }
-      else { setMsg('e-msg', 'حصل خطأ (تأكد إن السيريال غير مكرر)', false); }
+      if (res.ok) { e.target.reset(); setMsg('e-msg', 'تم حفظ مصعد الصيانة بنجاح', true); loadElevators(); }
+      else { setMsg('e-msg', 'حصل خطأ في الحفظ', false); }
     }
 
     async function loadTickets() {
       const res = await apiFetch('/api/tickets');
       const rows = await res.json();
+      const canDelete = isManager(getAuth()?.user);
       document.getElementById('t-list').innerHTML = Array.isArray(rows) && rows.length ? rows.map(t => `
         <div class="item">
-          <div class="item-title">${t.title}</div>
-          <div class="item-sub">${t.elevator_serial ? 'مصعد: ' + t.elevator_serial + ' • ' : ''}${t.description || ''}</div>
+          <div class="item-row">
+            <div>
+              <div class="item-title">${t.title}</div>
+              <div class="item-sub">${t.elevator_address ? 'العنوان: ' + t.elevator_address + ' • ' : ''}${t.elevator_phone ? t.elevator_phone + ' • ' : ''}${t.description || ''}</div>
+            </div>
+            ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/tickets', ${t.id}, 'هذا البلاغ', loadTickets)">حذف</button>` : ''}
+          </div>
           <div>
             <span class="badge ${t.priority === 'high' ? 'high' : ''}">${t.priority === 'high' ? 'عاجل' : 'عادي'}</span>
             <span class="badge ${t.status === 'resolved' ? 'ok' : (t.status === 'in_progress' ? 'warn' : '')}">${STATUS_LABELS[t.status] || t.status}</span>
@@ -501,11 +522,12 @@
 
     async function addTicket(e) {
       e.preventDefault();
+      const elevVal = document.getElementById('t-elevator').value;
       const assigned = document.getElementById('t-assign').value;
       const res = await apiFetch('/api/tickets', {
         method: 'POST',
         body: JSON.stringify({
-          elevator_id: Number(document.getElementById('t-elevator').value),
+          elevator_id: elevVal ? Number(elevVal) : null,
           title: document.getElementById('t-title').value,
           description: document.getElementById('t-desc').value,
           priority: document.getElementById('t-priority').value,

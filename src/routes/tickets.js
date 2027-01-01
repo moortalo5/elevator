@@ -1,14 +1,13 @@
 import express from 'express';
 import pool from '../db/index.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, requireRole } from '../middleware/auth.js';
 
 const router = express.Router();
 router.use(requireAuth);
 
-// عرض البلاغات (المدير وصاحب الشركة يشوفوا الكل، والفني/المهندس يشوف المسند إليه فقط)
 router.get('/', async (req, res) => {
   try {
-    const isAdmin = req.user.role === 'owner' || req.user.role === 'manager';
+    const isAdmin = ['owner', 'admin', 'manager'].includes(req.user.role);
     const params = [req.user.company_id];
     let where = 't.company_id = $1';
 
@@ -19,7 +18,8 @@ router.get('/', async (req, res) => {
 
     const result = await pool.query(
       `SELECT t.*,
-              e.serial_number AS elevator_serial,
+              e.address AS elevator_address,
+              e.client_phone AS elevator_phone,
               u.name AS assigned_name,
               u.role AS assigned_role
        FROM maintenance_tickets t
@@ -35,7 +35,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// إنشاء بلاغ جديد وإسناده لفني أو مهندس (اختياري)
 router.post('/', async (req, res) => {
   try {
     const { elevator_id, title, description, priority, assigned_to } = req.body;
@@ -45,7 +44,7 @@ router.post('/', async (req, res) => {
        VALUES ($1, $2, $3, $4, 'open', $5, $6, $7)
        RETURNING *`,
       [
-        elevator_id,
+        elevator_id || null,
         title,
         description || '',
         priority || 'normal',
@@ -60,7 +59,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// تحديث حالة البلاغ أو تعليق الحل أو إعادة الإسناد
 router.patch('/:id', async (req, res) => {
   try {
     const { status, resolution_note, assigned_to } = req.body;
@@ -78,6 +76,21 @@ router.patch('/:id', async (req, res) => {
       return res.status(404).json({ error: 'البلاغ غير موجود' });
     }
     res.json(result.rows[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.delete('/:id', requireRole('owner', 'admin', 'manager'), async (req, res) => {
+  try {
+    const result = await pool.query(
+      'DELETE FROM maintenance_tickets WHERE id = $1 AND company_id = $2 RETURNING id',
+      [req.params.id, req.user.company_id]
+    );
+    if (!result.rows[0]) {
+      return res.status(404).json({ error: 'البلاغ غير موجود' });
+    }
+    res.json({ deleted: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

@@ -70,6 +70,9 @@ app.get('/api/health', async (req, res) => {
       await pool.query(`ALTER TABLE ${tbl} ADD COLUMN IF NOT EXISTS company_id INTEGER REFERENCES companies(id);`);
       await pool.query(`UPDATE ${tbl} SET company_id = 1 WHERE company_id IS NULL;`);
     }
+                      await pool.query('ALTER TABLE maintenance_tickets ADD COLUMN IF NOT EXISTS assigned_to INTEGER REFERENCES users(id);');
+    await pool.query('ALTER TABLE maintenance_tickets ADD COLUMN IF NOT EXISTS resolution_note TEXT;');
+    await pool.query('ALTER TABLE maintenance_tickets ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;');
                                 console.log('Database schema ready');
                                   } catch (err) {
                                       console.error('Schema init error:', err.message);

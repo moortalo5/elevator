@@ -2,607 +2,1248 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
+  <title>نظام إدارة صيانة المصاعد</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <title>إدارة المصاعد</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f1f5f9; color: #0f172a; padding-bottom: 76px; }
-    header { background: #0f172a; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    header h1 { font-size: 16px; }
-    .header-right { display: flex; align-items: center; gap: 10px; }
-    .status { font-size: 12px; display: flex; align-items: center; gap: 6px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
-    .dot.ok { background: #22c55e; }
-    .dot.err { background: #ef4444; }
-    .logout-btn { background: #334155; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; width: auto; }
-    main { padding: 14px; max-width: 600px; margin: 0 auto; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .card h2 { font-size: 15px; margin-bottom: 10px; color: #1e293b; }
-    label.field-label { display: block; font-size: 12px; color: #475569; margin-bottom: 4px; }
-    input, textarea, select { width: 100%; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
-    button { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
-    button:active { opacity: 0.85; }
-    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 6px; margin-top: 6px; }
-    .btn-green { background: #16a34a; }
-    .btn-warn { background: #d97706; }
-    .btn-gray { background: #64748b; }
-    .btn-del { width: auto; background: #ef4444; margin-top: 0; padding: 7px 12px; font-size: 12px; border-radius: 6px; flex-shrink: 0; }
-    .link-btn { background: none; color: #2563eb; font-size: 13px; margin-top: 8px; padding: 6px; }
-    .item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
-    .item:last-child { border-bottom: none; }
-    .item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .item-title { font-weight: 600; font-size: 15px; }
-    .item-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; background: #e2e8f0; color: #334155; margin-top: 4px; margin-left: 4px; }
-    .badge.high { background: #fee2e2; color: #b91c1c; }
-    .badge.ok { background: #dcfce7; color: #166534; }
-    .badge.warn { background: #fef3c7; color: #92400e; }
-    .empty { text-align: center; color: #94a3b8; font-size: 14px; padding: 12px 0; }
-    .user-bar { font-size: 13px; color: #475569; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .seat-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; color: #1e40af; }
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-around; padding: 8px 2px; z-index: 10; }
-    nav button { background: none; color: #64748b; font-size: 11px; font-weight: 600; padding: 6px 2px; width: auto; flex: 1; }
-    nav button.active { color: #2563eb; }
-    .msg { font-size: 13px; margin-top: 8px; text-align: center; }
-    .msg.ok { color: #16a34a; }
-    .msg.err { color: #dc2626; }
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    header .sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1rem;
+    }
+
+    /* Forms */
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 8px 0 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-block {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    /* List Items */
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .item-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 3px 0;
+      line-height: 1.5;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-yellow { background: var(--warning-soft); color: var(--warning); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+
+    /* Auth view */
+    .auth-wrap {
+      max-width: 440px;
+      margin: 32px auto;
+      padding: 0 14px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-btn .ico {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--success); }
+
+    /* Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-handle {
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 0 auto 12px;
+    }
+
+    .modal-sheet h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .modal-sheet p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
     .hidden { display: none !important; }
-    .ticket-actions { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: flex-end; justify-content: center; z-index: 100; padding: 14px; }
-    .modal-box { background: #fff; border-radius: 16px; padding: 18px; width: 100%; max-width: 480px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-    .modal-box h3 { font-size: 16px; margin-bottom: 6px; color: #0f172a; }
-    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 12px; line-height: 1.5; }
-    .modal-box button { margin-bottom: 8px; font-size: 13px; }
-    .modal-box button:last-child { margin-bottom: 0; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 10px;
+      font-size: 0.9rem;
+    }
+
+    .seat-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>نظام إدارة المصاعد</h1>
-    <div class="header-right">
-      <div class="status"><span id="dot" class="dot"></span><span id="statusText">فحص...</span></div>
-      <button id="logoutBtn" class="logout-btn hidden" onclick="logout()">خروج</button>
-    </div>
-  </header>
 
-  <!-- شاشة تسجيل الدخول / إنشاء شركة جديدة -->
-  <main id="authView" class="hidden">
-    <div class="card" style="margin-top: 24px;">
-      <h2 id="authTitle" style="text-align:center; font-size:18px; margin-bottom:14px;">تسجيل الدخول</h2>
-      <form onsubmit="submitAuth(event)">
-        <input id="a-name" placeholder="اسم صاحب الشركة" class="hidden" />
-        <input id="a-company" placeholder="اسم الشركة" class="hidden" />
-        <input id="a-email" placeholder="البريد الإلكتروني" type="email" required />
-        <input id="a-password" placeholder="كلمة المرور" type="password" required />
-        <button id="authSubmit" type="submit">دخول</button>
-        <div id="a-msg" class="msg"></div>
+  <div id="toast" class="toast"></div>
+
+  <!-- AUTH VIEW -->
+  <div id="authView" class="auth-wrap hidden">
+    <div class="card">
+      <h2 style="text-align:center; margin-bottom:6px;">نظام إدارة صيانة المصاعد</h2>
+      <p style="text-align:center; color:var(--muted); font-size:0.86rem; margin-top:0;">سجّل دخول أو أنشئ حساب شركتك</p>
+
+      <div class="auth-tabs">
+        <button id="tabLoginBtn" class="auth-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button id="tabRegisterBtn" class="auth-tab" onclick="switchAuthTab('register')">شركة جديدة</button>
+      </div>
+
+      <form id="loginForm">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" required placeholder="example@company.com" />
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" />
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
       </form>
-      <button id="authToggle" class="link-btn" onclick="toggleAuthMode()">شركة جديدة؟ إنشاء حساب (شهر مجاني)</button>
+
+      <form id="registerForm" class="hidden">
+        <label>اسم الشركة</label>
+        <input type="text" id="regCompany" required placeholder="شركة النور للمصاعد" />
+        <label>اسم صاحب الشركة</label>
+        <input type="text" id="regName" required placeholder="الاسم بالكامل" />
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="regEmail" required placeholder="owner@company.com" />
+        <label>كلمة المرور</label>
+        <input type="password" id="regPassword" required minlength="6" placeholder="6 أحرف على الأقل" />
+        <button type="submit" class="btn btn-primary btn-block">إنشاء الشركة والدخول</button>
+      </form>
     </div>
-  </main>
+  </div>
 
-  <!-- التطبيق الرئيسي -->
-  <main id="appView" class="hidden">
-    <div class="user-bar">
-      <span id="userWelcome"></span>
-      <span id="userRole" class="badge"></span>
+  <!-- APP VIEW -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="brand">
+        <h1 id="headerCompany">صيانة المصاعد</h1>
+        <div class="sub" id="headerUser"></div>
+      </div>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </header>
+
+    <div class="container">
+      <!-- CUSTOMERS TAB -->
+      <section id="tab-customers" class="tab-section">
+        <div class="card" id="customerFormCard">
+          <h2>إضافة عميل جديد</h2>
+          <form id="customerForm">
+            <label>اسم العميل</label>
+            <input type="text" id="custName" required placeholder="مثال: محمد النجار" />
+            <div class="row">
+              <div>
+                <label>رقم الهاتف</label>
+                <input type="tel" id="custPhone" placeholder="010..." />
+              </div>
+              <div>
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="custEmail" placeholder="اختياري" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">حفظ العميل</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>قائمة العملاء (<span id="customersCount">0</span>)</h3>
+          <div id="customersList"></div>
+        </div>
+      </section>
+
+      <!-- SITES TAB -->
+      <section id="tab-sites" class="tab-section hidden">
+        <div class="card" id="siteFormCard">
+          <h2>إضافة موقع جديد</h2>
+          <form id="siteForm">
+            <label>العميل</label>
+            <select id="siteCustomer" required></select>
+            <label>اسم الموقع / العقار</label>
+            <input type="text" id="siteName" required placeholder="مثال: برج السلام" />
+            <label>العنوان</label>
+            <input type="text" id="siteAddress" placeholder="المدينة / الشارع" />
+            <button type="submit" class="btn btn-primary btn-block">حفظ الموقع</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>قائمة المواقع (<span id="sitesCount">0</span>)</h3>
+          <div id="sitesList"></div>
+        </div>
+      </section>
+
+      <!-- ELEVATORS TAB -->
+      <section id="tab-elevators" class="tab-section hidden">
+        <div class="card" id="elevatorFormCard">
+          <h2>إضافة مصعد صيانة</h2>
+          <form id="elevatorForm">
+            <label>العنوان</label>
+            <input type="text" id="elevAddress" required placeholder="العنوان بالكامل" />
+            <div class="row">
+              <div>
+                <label>رقم هاتف العميل</label>
+                <input type="tel" id="elevPhone" required placeholder="010..." />
+              </div>
+              <div>
+                <label>موعد الصيانة</label>
+                <input type="date" id="elevDate" required />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>ربط بموقع (اختياري)</label>
+                <select id="elevSite"></select>
+              </div>
+              <div>
+                <label>الحالة</label>
+                <select id="elevStatus">
+                  <option value="active">يعمل</option>
+                  <option value="maintenance">تحت الصيانة</option>
+                  <option value="stopped">متوقف</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">حفظ مصعد الصيانة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>مصاعد الصيانة (<span id="elevatorsCount">0</span>)</h3>
+          <div id="elevatorsList"></div>
+        </div>
+      </section>
+
+      <!-- TICKETS TAB -->
+      <section id="tab-tickets" class="tab-section hidden">
+        <div class="card" id="ticketFormCard">
+          <h2>تسجيل بلاغ / عطل</h2>
+          <form id="ticketForm">
+            <label>عنوان البلاغ</label>
+            <input type="text" id="ticketTitle" required placeholder="مثال: توقف المصعد في الدور الثالث" />
+            <label>وصف العطل</label>
+            <textarea id="ticketDesc" placeholder="تفاصيل إضافية..."></textarea>
+            <div class="row">
+              <div>
+                <label>المصعد (اختياري)</label>
+                <select id="ticketElevator"></select>
+              </div>
+              <div>
+                <label>الأولوية</label>
+                <select id="ticketPriority">
+                  <option value="normal">عادية</option>
+                  <option value="high">مرتفعة</option>
+                  <option value="urgent">طارئة</option>
+                </select>
+              </div>
+            </div>
+            <div id="ticketAssignWrap">
+              <label>تعيين لمهندس / فني</label>
+              <select id="ticketAssignee"></select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">إرسال البلاغ</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>الأعطال والبلاغات (<span id="ticketsCount">0</span>)</h3>
+          <div id="ticketsList"></div>
+        </div>
+      </section>
+
+      <!-- TEAM TAB -->
+      <section id="tab-team" class="tab-section hidden">
+        <div class="card">
+          <h2>إدارة الفريق والاشتراك</h2>
+          <div class="seat-box">
+            <span>المقاعد المستخدمة (بدون صاحب الشركة):</span>
+            <strong id="seatCounter">0 / 5</strong>
+          </div>
+          <div id="companyMeta" class="item-meta" style="margin-bottom:10px;"></div>
+
+          <form id="teamForm">
+            <label>الاسم</label>
+            <input type="text" id="memberName" required placeholder="اسم العضو" />
+            <div class="row">
+              <div>
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="memberEmail" required placeholder="tech@company.com" />
+              </div>
+              <div>
+                <label>كلمة المرور</label>
+                <input type="password" id="memberPassword" required minlength="6" placeholder="6 أحرف على الأقل" />
+              </div>
+            </div>
+            <label>الوظيفة</label>
+            <select id="memberRole" required>
+              <option value="manager">مدير</option>
+              <option value="mechanical_eng">مهندس ميكانيكا</option>
+              <option value="electrical_eng">مهندس كهرباء</option>
+              <option value="maintenance_tech">فني صيانة</option>
+              <option value="repair_tech">فني أعطال</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-block">إضافة عضو للفريق</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>أعضاء الفريق</h3>
+          <div id="teamList"></div>
+        </div>
+      </section>
     </div>
 
-    <!-- العملاء -->
-    <section id="customers" class="section active">
-      <div class="card">
-        <h2>إضافة عميل جديد</h2>
-        <form onsubmit="addCustomer(event)">
-          <input id="c-name" placeholder="اسم العميل" required />
-          <input id="c-phone" placeholder="رقم الهاتف" type="tel" />
-          <input id="c-email" placeholder="البريد الإلكتروني" type="email" />
-          <button type="submit">حفظ العميل</button>
-          <div id="c-msg" class="msg"></div>
-        </form>
-      </div>
-      <div class="card">
-        <h2>قائمة العملاء</h2>
-        <div id="c-list" class="empty">لا يوجد عملاء بعد</div>
-      </div>
-    </section>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="customers" onclick="switchTab('customers')">
+        <span class="ico">👥</span><span>العملاء</span>
+      </button>
+      <button class="nav-btn" data-tab="sites" onclick="switchTab('sites')">
+        <span class="ico">🏢</span><span>المواقع</span>
+      </button>
+      <button class="nav-btn" data-tab="elevators" onclick="switchTab('elevators')">
+        <span class="ico">🛗</span><span>المصاعد</span>
+      </button>
+      <button class="nav-btn" data-tab="tickets" onclick="switchTab('tickets')">
+        <span class="ico">🛠️</span><span>الأعطال</span>
+      </button>
+      <button class="nav-btn hidden" id="navTeamBtn" data-tab="team" onclick="switchTab('team')">
+        <span class="ico">👔</span><span>الفريق</span>
+      </button>
+    </nav>
+  </div>
 
-    <!-- المواقع -->
-    <section id="sites" class="section">
-      <div class="card">
-        <h2>إضافة موقع / مبنى</h2>
-        <form onsubmit="addSite(event)">
-          <select id="s-customer" required><option value="">اختر العميل</option></select>
-          <input id="s-name" placeholder="اسم الموقع أو البرج" required />
-          <input id="s-address" placeholder="العنوان" />
-          <button type="submit">حفظ الموقع</button>
-          <div id="s-msg" class="msg"></div>
-        </form>
+  <!-- GENERALIZED DELETE OPTIONS MODAL -->
+  <div id="deleteModal" class="modal-backdrop" onclick="if(event.target === this) closeDeleteModal()">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h3 id="deleteModalTitle">خيارات الحذف</h3>
+      <p id="deleteModalDesc"></p>
+      <div class="modal-actions">
+        <button id="btnDeleteDetach" class="btn btn-warning"></button>
+        <button id="btnDeleteCascade" class="btn btn-danger-solid"></button>
+        <button id="btnDeleteGoChild" class="btn btn-secondary"></button>
+        <button class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button>
       </div>
-      <div class="card">
-        <h2>قائمة المواقع</h2>
-        <div id="s-list" class="empty">لا توجد مواقع بعد</div>
-      </div>
-    </section>
-
-    <!-- المصاعد (إضافة مصعد صيانة) -->
-    <section id="elevators" class="section">
-      <div class="card">
-        <h2>إضافة مصعد صيانة</h2>
-        <form onsubmit="addElevator(event)">
-          <select id="e-site"><option value="">اختر الموقع (اختياري)</option></select>
-          <input id="e-address" placeholder="العنوان" required />
-          <input id="e-phone" placeholder="رقم هاتف العميل" type="tel" required />
-          <label class="field-label" for="e-date">موعد الصيانة</label>
-          <input id="e-date" type="date" />
-          <button type="submit">حفظ مصعد الصيانة</button>
-          <div id="e-msg" class="msg"></div>
-        </form>
-      </div>
-      <div class="card">
-        <h2>قائمة مصاعد الصيانة</h2>
-        <div id="e-list" class="empty">لا توجد مصاعد بعد</div>
-      </div>
-    </section>
-
-    <!-- البلاغات -->
-    <section id="tickets" class="section">
-      <div class="card">
-        <h2>تسجيل وإسناد بلاغ صيانة</h2>
-        <form onsubmit="addTicket(event)">
-          <select id="t-elevator"><option value="">اختر المصعد (اختياري)</option></select>
-          <input id="t-title" placeholder="عنوان العطل / البلاغ" required />
-          <textarea id="t-desc" placeholder="تفاصيل المشكلة" rows="2"></textarea>
-          <select id="t-priority">
-            <option value="normal">أولوية عادية</option>
-            <option value="high">أولوية عالية (عاجل)</option>
-          </select>
-          <select id="t-assign">
-            <option value="">إسناد إلى (اختياري)</option>
-          </select>
-          <button type="submit">إرسال البلاغ</button>
-          <div id="t-msg" class="msg"></div>
-        </form>
-      </div>
-      <div class="card">
-        <h2>بلاغات الصيانة</h2>
-        <div id="t-list" class="empty">لا توجد بلاغات بعد</div>
-      </div>
-    </section>
-
-    <!-- الفريق (لصاحب الشركة والمدير فقط) -->
-    <section id="team" class="section">
-      <div class="card">
-        <h2>مقاعد الفريق والاشتراك</h2>
-        <div id="seatInfo" class="seat-box">جاري التحميل...</div>
-        <form onsubmit="addTeamMember(event)">
-          <input id="m-name" placeholder="اسم العضو" required />
-          <input id="m-email" placeholder="البريد الإلكتروني" type="email" required />
-          <input id="m-password" placeholder="كلمة المرور" type="password" required />
-          <select id="m-role" required>
-            <option value="manager">مدير</option>
-            <option value="mechanical_eng">مهندس ميكانيكا</option>
-            <option value="electrical_eng">مهندس كهرباء</option>
-            <option value="maintenance_tech">فني صيانة</option>
-            <option value="repair_tech">فني أعطال</option>
-          </select>
-          <button type="submit">إضافة للفريق</button>
-          <div id="m-msg" class="msg"></div>
-        </form>
-      </div>
-      <div class="card">
-        <h2>أعضاء الشركة</h2>
-        <div id="m-list" class="empty">لا يوجد أعضاء بعد</div>
-      </div>
-    </section>
-  </main>
-
-  <nav id="appNav" class="hidden">
-    <button id="nav-customers" class="active" onclick="showTab('customers', this)">العملاء</button>
-    <button id="nav-sites" onclick="showTab('sites', this)">المواقع</button>
-    <button id="nav-elevators" onclick="showTab('elevators', this)">المصاعد</button>
-    <button id="nav-tickets" onclick="showTab('tickets', this)">البلاغات</button>
-    <button id="teamTabBtn" class="hidden" onclick="showTab('team', this)">الفريق</button>
-  </nav>
-
-  <!-- نافذة خيارات حذف العميل -->
-  <div id="deleteModal" class="modal-bg hidden" onclick="closeDeleteModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3>العميل مرتبط بمواقع مسجّلة</h3>
-      <p id="deleteModalText">اختر كيف تريد المتابعة:</p>
-      <button class="btn-warn" onclick="confirmCustomerDelete('detach')">حذف العميل فقط (وترك المواقع والمصاعد)</button>
-      <button style="background:#dc2626;" onclick="confirmCustomerDelete('cascade')">حذف العميل + كل مواقعه ومصاعده وبلاغاته</button>
-      <button onclick="goToSitesToDelete()">فتح صفحة «المواقع» لاختيار ما أريد حذفه</button>
-      <button class="btn-gray" onclick="closeDeleteModal()">إلغاء</button>
     </div>
   </div>
 
   <script>
     const ROLE_LABELS = {
       owner: 'صاحب الشركة',
-      admin: 'مدير',
+      admin: 'أدمن',
       manager: 'مدير',
       mechanical_eng: 'مهندس ميكانيكا',
       electrical_eng: 'مهندس كهرباء',
       maintenance_tech: 'فني صيانة',
-      repair_tech: 'فني أعطال',
-      technician: 'فني'
+      repair_tech: 'فني أعطال'
     };
-    const STATUS_LABELS = {
-      open: 'مفتوح',
-      in_progress: 'جاري العمل',
-      resolved: 'تم الحل'
-    };
-    let isRegister = false;
-    let cachedMembers = [];
-    let pendingDeleteCustomerId = null;
 
-    function getAuth() {
-      const token = localStorage.getItem('elevator_token');
-      const user = JSON.parse(localStorage.getItem('elevator_user') || 'null');
-      return token && user ? { token, user } : null;
+    const STATUS_LABELS = {
+      active: { text: 'يعمل', cls: 'badge-green' },
+      maintenance: { text: 'تحت الصيانة', cls: 'badge-yellow' },
+      stopped: { text: 'متوقف', cls: 'badge-red' }
+    };
+
+    const TICKET_STATUS = {
+      open: { text: 'مفتوح', cls: 'badge-red' },
+      in_progress: { text: 'جاري العمل', cls: 'badge-yellow' },
+      resolved: { text: 'تم الإصلاح', cls: 'badge-green' },
+      closed: { text: 'مغلق', cls: 'badge-blue' }
+    };
+
+    const PRIORITY_LABELS = {
+      normal: { text: 'عادية', cls: 'badge-blue' },
+      high: { text: 'مرتفعة', cls: 'badge-yellow' },
+      urgent: { text: 'طارئة', cls: 'badge-red' }
+    };
+
+    let state = {
+      token: localStorage.getItem('token') || null,
+      user: JSON.parse(localStorage.getItem('user') || 'null'),
+      company: JSON.parse(localStorage.getItem('company') || 'null'),
+      customers: [],
+      sites: [],
+      elevators: [],
+      tickets: [],
+      team: [],
+      deleteTarget: null
+    };
+
+    function isManager() {
+      return state.user && ['owner', 'admin', 'manager'].includes(state.user.role);
     }
 
-    function isManager(user) {
-      return user && ['owner', 'admin', 'manager'].includes(user.role);
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = '') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast ' + type;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
     async function apiFetch(url, options = {}) {
-      const auth = getAuth();
-      const headers = { ...(options.headers || {}) };
-      if (auth?.token) headers['Authorization'] = 'Bearer ' + auth.token;
-      if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
-      const res = await fetch(url, { ...options, headers });
-      if (res.status === 401) { logout(); throw new Error('unauthorized'); }
-      return res;
-    }
-
-    function renderView() {
-      const auth = getAuth();
-      if (auth) {
-        document.getElementById('authView').classList.add('hidden');
-        document.getElementById('appView').classList.remove('hidden');
-        document.getElementById('appNav').classList.remove('hidden');
-        document.getElementById('logoutBtn').classList.remove('hidden');
-        document.getElementById('userWelcome').textContent = 'مرحباً، ' + auth.user.name;
-        document.getElementById('userRole').textContent = ROLE_LABELS[auth.user.role] || auth.user.role;
-        document.getElementById('teamTabBtn').classList.toggle('hidden', !isManager(auth.user));
-        loadAll();
-      } else {
-        document.getElementById('authView').classList.remove('hidden');
-        document.getElementById('appView').classList.add('hidden');
-        document.getElementById('appNav').classList.add('hidden');
-        document.getElementById('logoutBtn').classList.add('hidden');
-      }
-    }
-
-    function toggleAuthMode() {
-      isRegister = !isRegister;
-      document.getElementById('authTitle').textContent = isRegister ? 'تسجيل شركة جديدة (شهر مجاني)' : 'تسجيل الدخول';
-      document.getElementById('authSubmit').textContent = isRegister ? 'إنشاء الشركة والحساب' : 'دخول';
-      document.getElementById('authToggle').textContent = isRegister ? 'لديك حساب بالفعل؟ تسجيل الدخول' : 'شركة جديدة؟ إنشاء حساب (شهر مجاني)';
-      document.getElementById('a-name').classList.toggle('hidden', !isRegister);
-      document.getElementById('a-company').classList.toggle('hidden', !isRegister);
-      document.getElementById('a-name').required = isRegister;
-      document.getElementById('a-msg').textContent = '';
-    }
-
-    async function submitAuth(e) {
-      e.preventDefault();
-      const url = isRegister ? '/api/auth/register' : '/api/auth/login';
-      const body = {
-        email: document.getElementById('a-email').value,
-        password: document.getElementById('a-password').value
+      const headers = {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
       };
-      if (isRegister) {
-        body.name = document.getElementById('a-name').value;
-        body.company_name = document.getElementById('a-company').value;
+      if (state.token) {
+        headers.Authorization = 'Bearer ' + state.token;
       }
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
-        const data = await res.json();
-        if (!res.ok) return setMsg('a-msg', data.error || 'حدث خطأ', false);
-        localStorage.setItem('elevator_token', data.token);
-        localStorage.setItem('elevator_user', JSON.stringify(data.user));
-        e.target.reset();
-        renderView();
-      } catch {
-        setMsg('a-msg', 'تعذر الاتصال بالسيرفر', false);
+      const res = await fetch(url, { ...options, headers });
+      let data = null;
+      try { data = await res.json(); } catch (_) {}
+
+      if (res.status === 401 && !url.includes('/api/auth/login')) {
+        logout();
+        throw new Error('انتهت الجلسة، سجل دخول مرة أخرى');
       }
+
+      if (!res.ok) {
+        const err = new Error((data && (data.error || data.message)) || 'حدث خطأ في الطلب');
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    // ---------- Auth ----------
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+      document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+    }
+
+    function saveSession(data) {
+      state.token = data.token;
+      state.user = data.user;
+      state.company = data.company || null;
+      localStorage.setItem('token', state.token);
+      localStorage.setItem('user', JSON.stringify(state.user));
+      localStorage.setItem('company', JSON.stringify(state.company));
     }
 
     function logout() {
-      localStorage.removeItem('elevator_token');
-      localStorage.removeItem('elevator_user');
-      renderView();
+      state.token = null;
+      state.user = null;
+      state.company = null;
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      localStorage.removeItem('company');
+      initView();
     }
 
-    function showTab(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-      loadAll();
-    }
-
-    function setMsg(id, text, ok) {
-      const el = document.getElementById(id);
-      el.textContent = text;
-      el.className = 'msg ' + (ok ? 'ok' : 'err');
-      setTimeout(() => { el.textContent = ''; }, 3500);
-    }
-
-    async function checkHealth() {
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
       try {
-        const res = await fetch('/api/health');
-        const data = await res.json();
-        if (data.status === 'ok') {
-          document.getElementById('dot').className = 'dot ok';
-          document.getElementById('statusText').textContent = 'متصل';
+        const data = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: document.getElementById('loginEmail').value.trim(),
+            password: document.getElementById('loginPassword').value
+          })
+        });
+        saveSession(data);
+        showToast('أهلاً بك ' + (data.user?.name || ''), 'success');
+        initView();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const data = await apiFetch('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            company_name: document.getElementById('regCompany').value.trim(),
+            name: document.getElementById('regName').value.trim(),
+            email: document.getElementById('regEmail').value.trim(),
+            password: document.getElementById('regPassword').value
+          })
+        });
+        saveSession(data);
+        showToast('تم إنشاء الشركة بنجاح', 'success');
+        initView();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    // ---------- Navigation ----------
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const section = document.getElementById('tab-' + tab);
+      if (section) section.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+    }
+
+    function initView() {
+      const loggedIn = Boolean(state.token && state.user);
+      document.getElementById('authView').classList.toggle('hidden', loggedIn);
+      document.getElementById('appView').classList.toggle('hidden', !loggedIn);
+
+      if (!loggedIn) return;
+
+      document.getElementById('headerCompany').textContent = state.company?.name || 'نظام صيانة المصاعد';
+      document.getElementById('headerUser').textContent =
+        `${state.user.name || ''} • ${ROLE_LABELS[state.user.role] || state.user.role}`;
+
+      const mgr = isManager();
+      document.getElementById('navTeamBtn').classList.toggle('hidden', !mgr);
+      document.getElementById('ticketAssignWrap').classList.toggle('hidden', !mgr);
+      document.getElementById('customerFormCard').classList.toggle('hidden', !mgr);
+      document.getElementById('siteFormCard').classList.toggle('hidden', !mgr);
+
+      loadAllData();
+    }
+
+    async function loadAllData() {
+      try {
+        const reqs = [
+          apiFetch('/api/customers'),
+          apiFetch('/api/sites'),
+          apiFetch('/api/elevators'),
+          apiFetch('/api/tickets')
+        ];
+        if (isManager()) reqs.push(apiFetch('/api/auth/team'));
+
+        const results = await Promise.allSettled(reqs);
+
+        if (results[0].status === 'fulfilled') state.customers = results[0].value || [];
+        if (results[1].status === 'fulfilled') state.sites = results[1].value || [];
+        if (results[2].status === 'fulfilled') state.elevators = results[2].value || [];
+        if (results[3].status === 'fulfilled') state.tickets = results[3].value || [];
+
+        if (isManager() && results[4]?.status === 'fulfilled') {
+          const tData = results[4].value;
+          state.team = Array.isArray(tData) ? tData : (tData.members || []);
+          const used = tData.used_seats ?? state.team.filter(m => m.role !== 'owner').length;
+          const max = tData.max_seats ?? state.company?.max_seats ?? 5;
+          document.getElementById('seatCounter').textContent = `${used} / ${max}`;
+          const exp = state.company?.expires_at
+            ? new Date(state.company.expires_at).toLocaleDateString('ar-EG')
+            : '';
+          document.getElementById('companyMeta').textContent =
+            exp ? `الحالة: ${state.company?.subscription_status || 'trial'} • ينتهي في: ${exp}` : '';
         }
-      } catch {
-        document.getElementById('dot').className = 'dot err';
-        document.getElementById('statusText').textContent = 'غير متصل';
+
+        renderSelects();
+        renderCustomers();
+        renderSites();
+        renderElevators();
+        renderTickets();
+        if (isManager()) renderTeam();
+      } catch (err) {
+        showToast(err.message, 'error');
       }
     }
 
-    async function loadAll() {
-      const auth = getAuth();
-      if (!auth) return;
-      const tasks = [loadCustomers(), loadSites(), loadElevators(), loadTickets()];
-      if (isManager(auth.user)) tasks.push(loadTeam());
-      await Promise.all(tasks);
+    function renderSelects() {
+      const custSel = document.getElementById('siteCustomer');
+      custSel.innerHTML = '<option value="">اختر العميل</option>' +
+        state.customers.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+
+      const siteSel = document.getElementById('elevSite');
+      siteSel.innerHTML = '<option value="">بدون موقع محدد</option>' +
+        state.sites.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+
+      const elevSel = document.getElementById('ticketElevator');
+      elevSel.innerHTML = '<option value="">بدون مصعد محدد</option>' +
+        state.elevators.map(e =>
+          `<option value="${e.id}">${esc(e.address || e.serial_number || ('مصعد #' + e.id))}</option>`
+        ).join('');
+
+      const assignSel = document.getElementById('ticketAssignee');
+      assignSel.innerHTML = '<option value="">غير معين</option>' +
+        state.team.map(m =>
+          `<option value="${m.id}">${esc(m.name)} (${ROLE_LABELS[m.role] || m.role})</option>`
+        ).join('');
     }
 
-    async function loadTeam() {
-      try {
-        const res = await apiFetch('/api/auth/team');
-        if (!res.ok) return;
-        const data = await res.json();
-        cachedMembers = data.members || [];
-        const c = data.company || {};
-        const exp = c.expires_at ? new Date(c.expires_at).toLocaleDateString('ar-EG') : '—';
-        document.getElementById('seatInfo').innerHTML =
-          `<b>${c.name || ''}</b> • مقاعد الفريق المستخدمة: <b>${data.used_seats} / ${c.max_seats || 5}</b> (بخلاف صاحب الشركة)<br>` +
-          `حالة الاشتراك: <b>${c.subscription_status === 'trial' ? 'تجريبي' : 'نشط'}</b> • ينتهي في: ${exp}`;
-
-        document.getElementById('m-list').innerHTML = cachedMembers.length ? cachedMembers.map(m => `
-          <div class="item">
-            <div class="item-title">${m.name}</div>
-            <div class="item-sub">${m.email}</div>
-            <span class="badge">${ROLE_LABELS[m.role] || m.role}</span>
-          </div>`).join('') : '<div class="empty">لا يوجد أعضاء بعد</div>';
-
-        const assignSel = document.getElementById('t-assign');
-        assignSel.innerHTML = '<option value="">إسناد إلى (اختياري)</option>' +
-          cachedMembers.map(m => `<option value="${m.id}">${m.name} (${ROLE_LABELS[m.role] || m.role})</option>`).join('');
-      } catch {}
+    // ---------- Customers ----------
+    function renderCustomers() {
+      document.getElementById('customersCount').textContent = state.customers.length;
+      const box = document.getElementById('customersList');
+      if (!state.customers.length) {
+        box.innerHTML = '<div class="empty">لا يوجد عملاء مسجلين بعد.</div>';
+        return;
+      }
+      box.innerHTML = state.customers.map(c => `
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">${esc(c.name)}</div>
+            ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('customers', ${c.id}, '${esc(c.name)}')">حذف</button>` : ''}
+          </div>
+          ${c.phone ? `<div class="item-meta">📞 ${esc(c.phone)}</div>` : ''}
+          ${c.email ? `<div class="item-meta">✉️ ${esc(c.email)}</div>` : ''}
+        </div>
+      `).join('');
     }
 
-    async function addTeamMember(e) {
+    document.getElementById('customerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const res = await apiFetch('/api/auth/team', {
-        method: 'POST',
-        body: JSON.stringify({
-          name: document.getElementById('m-name').value,
-          email: document.getElementById('m-email').value,
-          password: document.getElementById('m-password').value,
-          role: document.getElementById('m-role').value
-        })
-      });
-      const data = await res.json();
-      if (res.ok) { e.target.reset(); setMsg('m-msg', 'تم إضافة العضو بنجاح', true); loadTeam(); }
-      else { setMsg('m-msg', data.error || 'حصل خطأ', false); }
+      try {
+        await apiFetch('/api/customers', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('custName').value.trim(),
+            phone: document.getElementById('custPhone').value.trim(),
+            email: document.getElementById('custEmail').value.trim()
+          })
+        });
+        e.target.reset();
+        showToast('تم إضافة العميل', 'success');
+        loadAllData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    // ---------- Sites ----------
+    function renderSites() {
+      document.getElementById('sitesCount').textContent = state.sites.length;
+      const box = document.getElementById('sitesList');
+      if (!state.sites.length) {
+        box.innerHTML = '<div class="empty">لا توجد مواقع مسجلة بعد.</div>';
+        return;
+      }
+      box.innerHTML = state.sites.map(s => {
+        const cust = state.customers.find(c => c.id === s.customer_id);
+        return `
+          <div class="item">
+            <div class="item-head">
+              <div class="item-title">${esc(s.name)}</div>
+              ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('sites', ${s.id}, '${esc(s.name)}')">حذف</button>` : ''}
+            </div>
+            <div class="item-meta">👤 العميل: ${esc(s.customer_name || cust?.name || 'غير مرتبط بعميل')}</div>
+            ${s.address ? `<div class="item-meta">📍 ${esc(s.address)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
     }
 
-    function openDeleteModal(customerId, sitesCount) {
-      pendingDeleteCustomerId = customerId;
-      document.getElementById('deleteModalText').textContent =
-        `هذا العميل مرتبط بـ ${sitesCount || ''} موقع مسجّل. اختر الإجراء المناسب:`;
-      document.getElementById('deleteModal').classList.remove('hidden');
+    document.getElementById('siteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetch('/api/sites', {
+          method: 'POST',
+          body: JSON.stringify({
+            customer_id: Number(document.getElementById('siteCustomer').value) || null,
+            name: document.getElementById('siteName').value.trim(),
+            address: document.getElementById('siteAddress').value.trim()
+          })
+        });
+        e.target.reset();
+        showToast('تم إضافة الموقع', 'success');
+        loadAllData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    // ---------- Elevators ----------
+    function renderElevators() {
+      document.getElementById('elevatorsCount').textContent = state.elevators.length;
+      const box = document.getElementById('elevatorsList');
+      if (!state.elevators.length) {
+        box.innerHTML = '<div class="empty">لا توجد مصاعد صيانة مسجلة بعد.</div>';
+        return;
+      }
+      box.innerHTML = state.elevators.map(e => {
+        const st = STATUS_LABELS[e.status] || { text: e.status || 'يعمل', cls: 'badge-green' };
+        const site = state.sites.find(s => s.id === e.site_id);
+        const dt = e.maintenance_date ? String(e.maintenance_date).slice(0, 10) : '';
+        return `
+          <div class="item">
+            <div class="item-head">
+              <div>
+                <div class="item-title">${esc(e.address || e.serial_number || ('مصعد #' + e.id))}</div>
+                <span class="badge ${st.cls}" style="margin-top:4px;">${st.text}</span>
+              </div>
+              ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('elevators', ${e.id}, '${esc(e.address || ('مصعد #' + e.id))}')">حذف</button>` : ''}
+            </div>
+            ${e.client_phone ? `<div class="item-meta">📞 هاتف العميل: ${esc(e.client_phone)}</div>` : ''}
+            ${dt ? `<div class="item-meta">📅 موعد الصيانة: ${esc(dt)}</div>` : ''}
+            ${(e.site_name || site?.name) ? `<div class="item-meta">🏢 الموقع: ${esc(e.site_name || site.name)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('elevatorForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetch('/api/elevators', {
+          method: 'POST',
+          body: JSON.stringify({
+            address: document.getElementById('elevAddress').value.trim(),
+            client_phone: document.getElementById('elevPhone').value.trim(),
+            maintenance_date: document.getElementById('elevDate').value,
+            site_id: Number(document.getElementById('elevSite').value) || null,
+            status: document.getElementById('elevStatus').value
+          })
+        });
+        e.target.reset();
+        showToast('تم إضافة مصعد الصيانة', 'success');
+        loadAllData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    // ---------- Tickets ----------
+    function renderTickets() {
+      document.getElementById('ticketsCount').textContent = state.tickets.length;
+      const box = document.getElementById('ticketsList');
+      if (!state.tickets.length) {
+        box.innerHTML = '<div class="empty">لا توجد أعطال أو بلاغات حالياً.</div>';
+        return;
+      }
+      box.innerHTML = state.tickets.map(t => {
+        const st = TICKET_STATUS[t.status] || { text: t.status, cls: 'badge-blue' };
+        const pr = PRIORITY_LABELS[t.priority] || { text: t.priority, cls: 'badge-blue' };
+        return `
+          <div class="item">
+            <div class="item-head">
+              <div>
+                <div class="item-title">${esc(t.title)}</div>
+                <div style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="badge ${st.cls}">${st.text}</span>
+                  <span class="badge ${pr.cls}">أولوية: ${pr.text}</span>
+                </div>
+              </div>
+              ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('tickets', ${t.id}, '${esc(t.title)}')">حذف</button>` : ''}
+            </div>
+            ${t.description ? `<div class="item-meta">${esc(t.description)}</div>` : ''}
+            ${t.elevator_address ? `<div class="item-meta">🛗 ${esc(t.elevator_address)} ${t.elevator_phone ? '• ' + esc(t.elevator_phone) : ''}</div>` : ''}
+            ${t.assigned_name ? `<div class="item-meta">👷 معين إلى: ${esc(t.assigned_name)}</div>` : ''}
+            ${t.resolution_note ? `<div class="item-meta">📝 ملاحظة الحل: ${esc(t.resolution_note)}</div>` : ''}
+
+            <div class="item-actions">
+              <select style="flex:1; min-width:130px; padding:8px;" onchange="updateTicket(${t.id}, { status: this.value })">
+                <option value="open" ${t.status === 'open' ? 'selected' : ''}>مفتوح</option>
+                <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>جاري العمل</option>
+                <option value="resolved" ${t.status === 'resolved' ? 'selected' : ''}>تم الإصلاح</option>
+                <option value="closed" ${t.status === 'closed' ? 'selected' : ''}>مغلق</option>
+              </select>
+              <button class="btn btn-secondary" onclick="promptResolutionNote(${t.id})">ملاحظة</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function updateTicket(id, payload) {
+      try {
+        await apiFetch('/api/tickets/' + id, {
+          method: 'PATCH',
+          body: JSON.stringify(payload)
+        });
+        showToast('تم تحديث البلاغ', 'success');
+        loadAllData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function promptResolutionNote(id) {
+      const note = prompt('اكتب ملاحظة الإصلاح / التحديث:');
+      if (note !== null) {
+        updateTicket(id, { resolution_note: note.trim() });
+      }
+    }
+
+    document.getElementById('ticketForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const body = {
+          title: document.getElementById('ticketTitle').value.trim(),
+          description: document.getElementById('ticketDesc').value.trim(),
+          elevator_id: Number(document.getElementById('ticketElevator').value) || null,
+          priority: document.getElementById('ticketPriority').value
+        };
+        if (isManager()) {
+          body.assigned_to = Number(document.getElementById('ticketAssignee').value) || null;
+        }
+        await apiFetch('/api/tickets', {
+          method: 'POST',
+          body: JSON.stringify(body)
+        });
+        e.target.reset();
+        showToast('تم تسجيل البلاغ', 'success');
+        loadAllData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    // ---------- Team ----------
+    function renderTeam() {
+      const box = document.getElementById('teamList');
+      if (!state.team.length) {
+        box.innerHTML = '<div class="empty">لا يوجد أعضاء فريق بعد.</div>';
+        return;
+      }
+      box.innerHTML = state.team.map(m => `
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">${esc(m.name)}</div>
+            <span class="badge badge-blue">${ROLE_LABELS[m.role] || m.role}</span>
+          </div>
+          <div class="item-meta">✉️ ${esc(m.email)}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('teamForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await apiFetch('/api/auth/team', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('memberName').value.trim(),
+            email: document.getElementById('memberEmail').value.trim(),
+            password: document.getElementById('memberPassword').value,
+            role: document.getElementById('memberRole').value
+          })
+        });
+        e.target.reset();
+        showToast('تم إضافة العضو للفريق', 'success');
+        loadAllData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    // ---------- Generalized Delete & Options Modal ----------
+    async function deleteRecord(resource, id, label) {
+      try {
+        await apiFetch(`/api/${resource}/${id}`, { method: 'DELETE' });
+        showToast('تم الحذف بنجاح', 'success');
+        loadAllData();
+      } catch (err) {
+        const msg = err.message || '';
+        const isLinkedCustomer = resource === 'customers' && (err.status === 409 || msg.includes('مواقع'));
+        const isLinkedSite = resource === 'sites' && (err.status === 409 || msg.includes('مصاعد'));
+
+        if (isLinkedCustomer || isLinkedSite) {
+          openDeleteModal(resource, id, label, msg);
+        } else {
+          showToast(msg || 'تعذر الحذف', 'error');
+        }
+      }
+    }
+
+    function openDeleteModal(resource, id, label, msg) {
+      state.deleteTarget = { resource, id, label };
+
+      const titleEl = document.getElementById('deleteModalTitle');
+      const descEl = document.getElementById('deleteModalDesc');
+      const detachBtn = document.getElementById('btnDeleteDetach');
+      const cascadeBtn = document.getElementById('btnDeleteCascade');
+      const goChildBtn = document.getElementById('btnDeleteGoChild');
+
+      if (resource === 'customers') {
+        titleEl.textContent = `حذف العميل: ${label}`;
+        descEl.textContent = msg || 'العميل مرتبط بمواقع مسجلة. اختار طريقة الحذف المناسبة:';
+        detachBtn.textContent = 'حذف العميل فقط (مع إبقاء المواقع وفك ربطها)';
+        cascadeBtn.textContent = 'حذف العميل وكل مواقعه ومصاعده';
+        goChildBtn.textContent = 'فتح قسم المواقع للحذف يدويًا';
+        goChildBtn.onclick = () => { closeDeleteModal(); switchTab('sites'); };
+      } else {
+        titleEl.textContent = `حذف الموقع: ${label}`;
+        descEl.textContent = msg || 'الموقع مرتبط بمصاعد مسجلة. اختار طريقة الحذف المناسبة:';
+        detachBtn.textContent = 'حذف الموقع فقط (مع إبقاء المصاعد وفك ربطها)';
+        cascadeBtn.textContent = 'حذف الموقع وكل مصاعده';
+        goChildBtn.textContent = 'فتح قسم المصاعد للحذف يدويًا';
+        goChildBtn.onclick = () => { closeDeleteModal(); switchTab('elevators'); };
+      }
+
+      detachBtn.onclick = () => executeModalDelete('detach');
+      cascadeBtn.onclick = () => executeModalDelete('cascade');
+
+      document.getElementById('deleteModal').classList.add('open');
     }
 
     function closeDeleteModal() {
-      pendingDeleteCustomerId = null;
-      document.getElementById('deleteModal').classList.add('hidden');
+      document.getElementById('deleteModal').classList.remove('open');
+      state.deleteTarget = null;
     }
 
-    async function confirmCustomerDelete(mode) {
-      if (!pendingDeleteCustomerId) return;
-      const id = pendingDeleteCustomerId;
+    async function executeModalDelete(mode) {
+      if (!state.deleteTarget) return;
+      const { resource, id } = state.deleteTarget;
       closeDeleteModal();
-      const res = await apiFetch('/api/customers/' + id + '?mode=' + mode, { method: 'DELETE' });
-      const data = await res.json();
-      if (res.ok) { loadAll(); }
-      else { alert(data.error || 'تعذر الحذف'); }
-    }
-
-    function goToSitesToDelete() {
-      closeDeleteModal();
-      showTab('sites', document.getElementById('nav-sites'));
-    }
-
-    async function deleteItem(endpoint, id, label, reloadFn) {
-      if (!confirm('متأكد من حذف ' + label + '؟')) return;
-      const res = await apiFetch(endpoint + '/' + id, { method: 'DELETE' });
-      const data = await res.json();
-      if (res.ok) {
-        loadAll();
-      } else if (res.status === 409 && data.has_related && endpoint === '/api/customers') {
-        openDeleteModal(id, data.sites_count);
-      } else {
-        alert(data.error || 'تعذر الحذف');
+      try {
+        await apiFetch(`/api/${resource}/${id}?mode=${mode}`, { method: 'DELETE' });
+        showToast('تم تنفيذ الحذف بنجاح', 'success');
+        loadAllData();
+      } catch (err) {
+        showToast(err.message || 'تعذر تنفيذ الحذف', 'error');
       }
     }
 
-    async function loadCustomers() {
-      const res = await apiFetch('/api/customers');
-      const rows = await res.json();
-      const sel = document.getElementById('s-customer');
-      sel.innerHTML = '<option value="">اختر العميل</option>' +
-        rows.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-      const canDelete = isManager(getAuth()?.user);
-      document.getElementById('c-list').innerHTML = rows.length ? rows.map(c => `
-        <div class="item item-row">
-          <div>
-            <div class="item-title">${c.name}</div>
-            <div class="item-sub">${c.phone || ''} ${c.email ? '• ' + c.email : ''}</div>
-          </div>
-          ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/customers', ${c.id}, 'هذا العميل', loadCustomers)">حذف</button>` : ''}
-        </div>`).join('') : '<div class="empty">لا يوجد عملاء بعد</div>';
-    }
-
-    async function addCustomer(e) {
-      e.preventDefault();
-      const res = await apiFetch('/api/customers', {
-        method: 'POST',
-        body: JSON.stringify({
-          name: document.getElementById('c-name').value,
-          phone: document.getElementById('c-phone').value,
-          email: document.getElementById('c-email').value
-        })
-      });
-      if (res.ok) { e.target.reset(); setMsg('c-msg', 'تم حفظ العميل بنجاح', true); loadCustomers(); }
-      else { setMsg('c-msg', 'حصل خطأ في الحفظ', false); }
-    }
-
-    async function loadSites() {
-      const res = await apiFetch('/api/sites');
-      const rows = await res.json();
-      const sel = document.getElementById('e-site');
-      sel.innerHTML = '<option value="">اختر الموقع (اختياري)</option>' +
-        rows.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
-      const canDelete = isManager(getAuth()?.user);
-      document.getElementById('s-list').innerHTML = rows.length ? rows.map(s => `
-        <div class="item item-row">
-          <div>
-            <div class="item-title">${s.name}</div>
-            <div class="item-sub">${s.address || ''}</div>
-          </div>
-          ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/sites', ${s.id}, 'هذا الموقع', loadSites)">حذف</button>` : ''}
-        </div>`).join('') : '<div class="empty">لا توجد مواقع بعد</div>';
-    }
-
-    async function addSite(e) {
-      e.preventDefault();
-      const res = await apiFetch('/api/sites', {
-        method: 'POST',
-        body: JSON.stringify({
-          customer_id: Number(document.getElementById('s-customer').value),
-          name: document.getElementById('s-name').value,
-          address: document.getElementById('s-address').value
-        })
-      });
-      if (res.ok) { e.target.reset(); setMsg('s-msg', 'تم حفظ الموقع بنجاح', true); loadSites(); }
-      else { setMsg('s-msg', 'حصل خطأ في الحفظ', false); }
-    }
-
-    async function loadElevators() {
-      const res = await apiFetch('/api/elevators');
-      const rows = await res.json();
-      const sel = document.getElementById('t-elevator');
-      sel.innerHTML = '<option value="">اختر المصعد (اختياري)</option>' +
-        rows.map(el => `<option value="${el.id}">${el.address || el.serial_number || 'مصعد #' + el.id}</option>`).join('');
-      const canDelete = isManager(getAuth()?.user);
-      document.getElementById('e-list').innerHTML = rows.length ? rows.map(el => {
-        const mDate = el.maintenance_date ? new Date(el.maintenance_date).toLocaleDateString('ar-EG') : 'غير محدد';
-        return `
-        <div class="item item-row">
-          <div>
-            <div class="item-title">${el.address || el.serial_number || 'مصعد بدون عنوان'}</div>
-            <div class="item-sub">هاتف العميل: ${el.client_phone || '—'}</div>
-            <span class="badge warn">موعد الصيانة: ${mDate}</span>
-          </div>
-          ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/elevators', ${el.id}, 'هذا المصعد', loadElevators)">حذف</button>` : ''}
-        </div>`;
-      }).join('') : '<div class="empty">لا توجد مصاعد بعد</div>';
-    }
-
-    async function addElevator(e) {
-      e.preventDefault();
-      const siteVal = document.getElementById('e-site').value;
-      const res = await apiFetch('/api/elevators', {
-        method: 'POST',
-        body: JSON.stringify({
-          site_id: siteVal ? Number(siteVal) : null,
-          address: document.getElementById('e-address').value,
-          client_phone: document.getElementById('e-phone').value,
-          maintenance_date: document.getElementById('e-date').value || null
-        })
-      });
-      if (res.ok) { e.target.reset(); setMsg('e-msg', 'تم حفظ مصعد الصيانة بنجاح', true); loadElevators(); }
-      else { setMsg('e-msg', 'حصل خطأ في الحفظ', false); }
-    }
-
-    async function loadTickets() {
-      const res = await apiFetch('/api/tickets');
-      const rows = await res.json();
-      const canDelete = isManager(getAuth()?.user);
-      document.getElementById('t-list').innerHTML = Array.isArray(rows) && rows.length ? rows.map(t => `
-        <div class="item">
-          <div class="item-row">
-            <div>
-              <div class="item-title">${t.title}</div>
-              <div class="item-sub">${t.elevator_address ? 'العنوان: ' + t.elevator_address + ' • ' : ''}${t.elevator_phone ? t.elevator_phone + ' • ' : ''}${t.description || ''}</div>
-            </div>
-            ${canDelete ? `<button class="btn-del" onclick="deleteItem('/api/tickets', ${t.id}, 'هذا البلاغ', loadTickets)">حذف</button>` : ''}
-          </div>
-          <div>
-            <span class="badge ${t.priority === 'high' ? 'high' : ''}">${t.priority === 'high' ? 'عاجل' : 'عادي'}</span>
-            <span class="badge ${t.status === 'resolved' ? 'ok' : (t.status === 'in_progress' ? 'warn' : '')}">${STATUS_LABELS[t.status] || t.status}</span>
-            ${t.assigned_name ? `<span class="badge">المكلّف: ${t.assigned_name}</span>` : ''}
-          </div>
-          ${t.resolution_note ? `<div class="item-sub" style="margin-top:4px; color:#166534;">تعليق الحل: ${t.resolution_note}</div>` : ''}
-          <div class="ticket-actions">
-            <select id="st-${t.id}">
-              <option value="open" ${t.status === 'open' ? 'selected' : ''}>مفتوح</option>
-              <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>جاري العمل</option>
-              <option value="resolved" ${t.status === 'resolved' ? 'selected' : ''}>تم الحل</option>
-            </select>
-            <input id="note-${t.id}" placeholder="اكتب تعليق أو تقرير الحل..." value="${(t.resolution_note || '').replace(/"/g, '&quot;')}" />
-            <button class="btn-sm btn-green" onclick="updateTicket(${t.id})">حفظ التحديث</button>
-          </div>
-        </div>`).join('') : '<div class="empty">لا توجد بلاغات بعد</div>';
-    }
-
-    async function addTicket(e) {
-      e.preventDefault();
-      const elevVal = document.getElementById('t-elevator').value;
-      const assigned = document.getElementById('t-assign').value;
-      const res = await apiFetch('/api/tickets', {
-        method: 'POST',
-        body: JSON.stringify({
-          elevator_id: elevVal ? Number(elevVal) : null,
-          title: document.getElementById('t-title').value,
-          description: document.getElementById('t-desc').value,
-          priority: document.getElementById('t-priority').value,
-          assigned_to: assigned ? Number(assigned) : null
-        })
-      });
-      if (res.ok) { e.target.reset(); setMsg('t-msg', 'تم إرسال البلاغ بنجاح', true); loadTickets(); }
-      else { setMsg('t-msg', 'حصل خطأ في البلاغ', false); }
-    }
-
-    async function updateTicket(id) {
-      const status = document.getElementById('st-' + id).value;
-      const resolution_note = document.getElementById('note-' + id).value;
-      const res = await apiFetch('/api/tickets/' + id, {
-        method: 'PATCH',
-        body: JSON.stringify({ status, resolution_note })
-      });
-      if (res.ok) { loadTickets(); }
-    }
-
-    checkHealth();
-    renderView();
+    // Start
+    initView();
   </script>
 </body>
 </html>

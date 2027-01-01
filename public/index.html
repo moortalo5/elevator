@@ -11,7 +11,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f1f5f9; color: #0f172a; padding-bottom: 76px; }
     header { background: #0f172a; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    header h1 { font-size: 17px; }
+    header h1 { font-size: 16px; }
     .header-right { display: flex; align-items: center; gap: 10px; }
     .status { font-size: 12px; display: flex; align-items: center; gap: 6px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
@@ -24,51 +24,54 @@
     .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .card h2 { font-size: 15px; margin-bottom: 10px; color: #1e293b; }
     input, textarea, select { width: 100%; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
-    button { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
     button:active { opacity: 0.85; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 6px; margin-top: 6px; }
+    .btn-green { background: #16a34a; }
     .link-btn { background: none; color: #2563eb; font-size: 13px; margin-top: 8px; padding: 6px; }
     .item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
     .item:last-child { border-bottom: none; }
     .item-title { font-weight: 600; font-size: 15px; }
     .item-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; background: #e2e8f0; color: #334155; margin-top: 4px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; background: #e2e8f0; color: #334155; margin-top: 4px; margin-left: 4px; }
     .badge.high { background: #fee2e2; color: #b91c1c; }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
     .empty { text-align: center; color: #94a3b8; font-size: 14px; padding: 12px 0; }
     .user-bar { font-size: 13px; color: #475569; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-around; padding: 8px 4px; z-index: 10; }
-    nav button { background: none; color: #64748b; font-size: 12px; font-weight: 600; padding: 6px; width: auto; flex: 1; }
+    .seat-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; color: #1e40af; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-around; padding: 8px 2px; z-index: 10; }
+    nav button { background: none; color: #64748b; font-size: 11px; font-weight: 600; padding: 6px 2px; width: auto; flex: 1; }
     nav button.active { color: #2563eb; }
     .msg { font-size: 13px; margin-top: 8px; text-align: center; }
     .msg.ok { color: #16a34a; }
     .msg.err { color: #dc2626; }
     .hidden { display: none !important; }
+    .ticket-actions { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
   </style>
 </head>
 <body>
   <header>
     <h1>نظام إدارة المصاعد</h1>
     <div class="header-right">
-      <div class="status"><span id="dot" class="dot"></span><span id="statusText">جاري الفحص...</span></div>
+      <div class="status"><span id="dot" class="dot"></span><span id="statusText">فحص...</span></div>
       <button id="logoutBtn" class="logout-btn hidden" onclick="logout()">خروج</button>
     </div>
   </header>
 
-  <!-- شاشة تسجيل الدخول / إنشاء حساب -->
+  <!-- شاشة تسجيل الدخول / إنشاء شركة جديدة -->
   <main id="authView" class="hidden">
     <div class="card" style="margin-top: 24px;">
       <h2 id="authTitle" style="text-align:center; font-size:18px; margin-bottom:14px;">تسجيل الدخول</h2>
       <form onsubmit="submitAuth(event)">
-        <input id="a-name" placeholder="الاسم الكامل" class="hidden" />
+        <input id="a-name" placeholder="اسم صاحب الشركة" class="hidden" />
+        <input id="a-company" placeholder="اسم الشركة" class="hidden" />
         <input id="a-email" placeholder="البريد الإلكتروني" type="email" required />
         <input id="a-password" placeholder="كلمة المرور" type="password" required />
-        <select id="a-role" class="hidden">
-          <option value="admin">مدير (Admin)</option>
-          <option value="technician">فني (Technician)</option>
-        </select>
         <button id="authSubmit" type="submit">دخول</button>
         <div id="a-msg" class="msg"></div>
       </form>
-      <button id="authToggle" class="link-btn" onclick="toggleAuthMode()">ليس لديك حساب؟ إنشاء حساب جديد</button>
+      <button id="authToggle" class="link-btn" onclick="toggleAuthMode()">شركة جديدة؟ إنشاء حساب (شهر مجاني)</button>
     </div>
   </main>
 
@@ -137,7 +140,7 @@
     <!-- البلاغات -->
     <section id="tickets" class="section">
       <div class="card">
-        <h2>تسجيل بلاغ صيانة</h2>
+        <h2>تسجيل وإسناد بلاغ صيانة</h2>
         <form onsubmit="addTicket(event)">
           <select id="t-elevator" required><option value="">اختر المصعد</option></select>
           <input id="t-title" placeholder="عنوان العطل / البلاغ" required />
@@ -145,6 +148,9 @@
           <select id="t-priority">
             <option value="normal">أولوية عادية</option>
             <option value="high">أولوية عالية (عاجل)</option>
+          </select>
+          <select id="t-assign">
+            <option value="">إسناد إلى (اختياري)</option>
           </select>
           <button type="submit">إرسال البلاغ</button>
           <div id="t-msg" class="msg"></div>
@@ -155,6 +161,32 @@
         <div id="t-list" class="empty">لا توجد بلاغات بعد</div>
       </div>
     </section>
+
+    <!-- الفريق (لصاحب الشركة والمدير فقط) -->
+    <section id="team" class="section">
+      <div class="card">
+        <h2>مقاعد الفريق والاشتراك</h2>
+        <div id="seatInfo" class="seat-box">جاري التحميل...</div>
+        <form onsubmit="addTeamMember(event)">
+          <input id="m-name" placeholder="اسم العضو" required />
+          <input id="m-email" placeholder="البريد الإلكتروني" type="email" required />
+          <input id="m-password" placeholder="كلمة المرور" type="password" required />
+          <select id="m-role" required>
+            <option value="manager">مدير</option>
+            <option value="mechanical_eng">مهندس ميكانيكا</option>
+            <option value="electrical_eng">مهندس كهرباء</option>
+            <option value="maintenance_tech">فني صيانة</option>
+            <option value="repair_tech">فني أعطال</option>
+          </select>
+          <button type="submit">إضافة للفريق</button>
+          <div id="m-msg" class="msg"></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>أعضاء الشركة</h2>
+        <div id="m-list" class="empty">لا يوجد أعضاء بعد</div>
+      </div>
+    </section>
   </main>
 
   <nav id="appNav" class="hidden">
@@ -162,15 +194,46 @@
     <button onclick="showTab('sites', this)">المواقع</button>
     <button onclick="showTab('elevators', this)">المصاعد</button>
     <button onclick="showTab('tickets', this)">البلاغات</button>
+    <button id="teamTabBtn" class="hidden" onclick="showTab('team', this)">الفريق</button>
   </nav>
 
   <script>
+    const ROLE_LABELS = {
+      owner: 'صاحب الشركة',
+      admin: 'مدير',
+      manager: 'مدير',
+      mechanical_eng: 'مهندس ميكانيكا',
+      electrical_eng: 'مهندس كهرباء',
+      maintenance_tech: 'فني صيانة',
+      repair_tech: 'فني أعطال',
+      technician: 'فني'
+    };
+    const STATUS_LABELS = {
+      open: 'مفتوح',
+      in_progress: 'جاري العمل',
+      resolved: 'تم الحل'
+    };
     let isRegister = false;
+    let cachedMembers = [];
 
     function getAuth() {
       const token = localStorage.getItem('elevator_token');
       const user = JSON.parse(localStorage.getItem('elevator_user') || 'null');
       return token && user ? { token, user } : null;
+    }
+
+    function isManager(user) {
+      return user && ['owner', 'admin', 'manager'].includes(user.role);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const auth = getAuth();
+      const headers = { ...(options.headers || {}) };
+      if (auth?.token) headers['Authorization'] = 'Bearer ' + auth.token;
+      if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) { logout(); throw new Error('unauthorized'); }
+      return res;
     }
 
     function renderView() {
@@ -181,7 +244,8 @@
         document.getElementById('appNav').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
         document.getElementById('userWelcome').textContent = 'مرحباً، ' + auth.user.name;
-        document.getElementById('userRole').textContent = auth.user.role === 'admin' ? 'مدير' : 'فني';
+        document.getElementById('userRole').textContent = ROLE_LABELS[auth.user.role] || auth.user.role;
+        document.getElementById('teamTabBtn').classList.toggle('hidden', !isManager(auth.user));
         loadAll();
       } else {
         document.getElementById('authView').classList.remove('hidden');
@@ -193,11 +257,11 @@
 
     function toggleAuthMode() {
       isRegister = !isRegister;
-      document.getElementById('authTitle').textContent = isRegister ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
-      document.getElementById('authSubmit').textContent = isRegister ? 'إنشاء الحساب' : 'دخول';
-      document.getElementById('authToggle').textContent = isRegister ? 'لديك حساب بالفعل؟ تسجيل الدخول' : 'ليس لديك حساب؟ إنشاء حساب جديد';
+      document.getElementById('authTitle').textContent = isRegister ? 'تسجيل شركة جديدة (شهر مجاني)' : 'تسجيل الدخول';
+      document.getElementById('authSubmit').textContent = isRegister ? 'إنشاء الشركة والحساب' : 'دخول';
+      document.getElementById('authToggle').textContent = isRegister ? 'لديك حساب بالفعل؟ تسجيل الدخول' : 'شركة جديدة؟ إنشاء حساب (شهر مجاني)';
       document.getElementById('a-name').classList.toggle('hidden', !isRegister);
-      document.getElementById('a-role').classList.toggle('hidden', !isRegister);
+      document.getElementById('a-company').classList.toggle('hidden', !isRegister);
       document.getElementById('a-name').required = isRegister;
       document.getElementById('a-msg').textContent = '';
     }
@@ -211,7 +275,7 @@
       };
       if (isRegister) {
         body.name = document.getElementById('a-name').value;
-        body.role = document.getElementById('a-role').value;
+        body.company_name = document.getElementById('a-company').value;
       }
       try {
         const res = await fetch(url, {
@@ -220,9 +284,7 @@
           body: JSON.stringify(body)
         });
         const data = await res.json();
-        if (!res.ok) {
-          return setMsg('a-msg', data.error || 'حدث خطأ', false);
-        }
+        if (!res.ok) return setMsg('a-msg', data.error || 'حدث خطأ', false);
         localStorage.setItem('elevator_token', data.token);
         localStorage.setItem('elevator_user', JSON.stringify(data.user));
         e.target.reset();
@@ -250,7 +312,7 @@
       const el = document.getElementById(id);
       el.textContent = text;
       el.className = 'msg ' + (ok ? 'ok' : 'err');
-      setTimeout(() => { el.textContent = ''; }, 3000);
+      setTimeout(() => { el.textContent = ''; }, 3500);
     }
 
     async function checkHealth() {
@@ -268,17 +330,61 @@
     }
 
     async function loadAll() {
-      await Promise.all([loadCustomers(), loadSites(), loadElevators(), loadTickets()]);
+      const auth = getAuth();
+      if (!auth) return;
+      const tasks = [loadCustomers(), loadSites(), loadElevators(), loadTickets()];
+      if (isManager(auth.user)) tasks.push(loadTeam());
+      await Promise.all(tasks);
+    }
+
+    async function loadTeam() {
+      try {
+        const res = await apiFetch('/api/auth/team');
+        if (!res.ok) return;
+        const data = await res.json();
+        cachedMembers = data.members || [];
+        const c = data.company || {};
+        const exp = c.expires_at ? new Date(c.expires_at).toLocaleDateString('ar-EG') : '—';
+        document.getElementById('seatInfo').innerHTML =
+          `<b>${c.name || ''}</b> • مقاعد الفريق المستخدمة: <b>${data.used_seats} / ${c.max_seats || 5}</b> (بخلاف صاحب الشركة)<br>` +
+          `حالة الاشتراك: <b>${c.subscription_status === 'trial' ? 'تجريبي' : 'نشط'}</b> • ينتهي في: ${exp}`;
+
+        document.getElementById('m-list').innerHTML = cachedMembers.length ? cachedMembers.map(m => `
+          <div class="item">
+            <div class="item-title">${m.name}</div>
+            <div class="item-sub">${m.email}</div>
+            <span class="badge">${ROLE_LABELS[m.role] || m.role}</span>
+          </div>`).join('') : '<div class="empty">لا يوجد أعضاء بعد</div>';
+
+        const assignSel = document.getElementById('t-assign');
+        assignSel.innerHTML = '<option value="">إسناد إلى (اختياري)</option>' +
+          cachedMembers.map(m => `<option value="${m.id}">${m.name} (${ROLE_LABELS[m.role] || m.role})</option>`).join('');
+      } catch {}
+    }
+
+    async function addTeamMember(e) {
+      e.preventDefault();
+      const res = await apiFetch('/api/auth/team', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: document.getElementById('m-name').value,
+          email: document.getElementById('m-email').value,
+          password: document.getElementById('m-password').value,
+          role: document.getElementById('m-role').value
+        })
+      });
+      const data = await res.json();
+      if (res.ok) { e.target.reset(); setMsg('m-msg', 'تم إضافة العضو بنجاح', true); loadTeam(); }
+      else { setMsg('m-msg', data.error || 'حصل خطأ', false); }
     }
 
     async function loadCustomers() {
-      const res = await fetch('/api/customers');
+      const res = await apiFetch('/api/customers');
       const rows = await res.json();
-      const list = document.getElementById('c-list');
       const sel = document.getElementById('s-customer');
       sel.innerHTML = '<option value="">اختر العميل</option>' +
         rows.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-      list.innerHTML = rows.length ? rows.map(c => `
+      document.getElementById('c-list').innerHTML = rows.length ? rows.map(c => `
         <div class="item">
           <div class="item-title">${c.name}</div>
           <div class="item-sub">${c.phone || ''} ${c.email ? '• ' + c.email : ''}</div>
@@ -287,9 +393,8 @@
 
     async function addCustomer(e) {
       e.preventDefault();
-      const res = await fetch('/api/customers', {
+      const res = await apiFetch('/api/customers', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: document.getElementById('c-name').value,
           phone: document.getElementById('c-phone').value,
@@ -301,13 +406,12 @@
     }
 
     async function loadSites() {
-      const res = await fetch('/api/sites');
+      const res = await apiFetch('/api/sites');
       const rows = await res.json();
-      const list = document.getElementById('s-list');
       const sel = document.getElementById('e-site');
       sel.innerHTML = '<option value="">اختر الموقع</option>' +
         rows.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
-      list.innerHTML = rows.length ? rows.map(s => `
+      document.getElementById('s-list').innerHTML = rows.length ? rows.map(s => `
         <div class="item">
           <div class="item-title">${s.name}</div>
           <div class="item-sub">${s.address || ''}</div>
@@ -316,9 +420,8 @@
 
     async function addSite(e) {
       e.preventDefault();
-      const res = await fetch('/api/sites', {
+      const res = await apiFetch('/api/sites', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customer_id: Number(document.getElementById('s-customer').value),
           name: document.getElementById('s-name').value,
@@ -330,13 +433,12 @@
     }
 
     async function loadElevators() {
-      const res = await fetch('/api/elevators');
+      const res = await apiFetch('/api/elevators');
       const rows = await res.json();
-      const list = document.getElementById('e-list');
       const sel = document.getElementById('t-elevator');
       sel.innerHTML = '<option value="">اختر المصعد</option>' +
         rows.map(el => `<option value="${el.id}">${el.serial_number} (${el.model || ''})</option>`).join('');
-      list.innerHTML = rows.length ? rows.map(el => `
+      document.getElementById('e-list').innerHTML = rows.length ? rows.map(el => `
         <div class="item">
           <div class="item-title">${el.serial_number}</div>
           <div class="item-sub">${el.model || ''} • الحالة: ${el.status}</div>
@@ -345,9 +447,8 @@
 
     async function addElevator(e) {
       e.preventDefault();
-      const res = await fetch('/api/elevators', {
+      const res = await apiFetch('/api/elevators', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           site_id: Number(document.getElementById('e-site').value),
           serial_number: document.getElementById('e-serial').value,
@@ -360,31 +461,55 @@
     }
 
     async function loadTickets() {
-      const res = await fetch('/api/tickets');
+      const res = await apiFetch('/api/tickets');
       const rows = await res.json();
-      const list = document.getElementById('t-list');
-      list.innerHTML = Array.isArray(rows) && rows.length ? rows.map(t => `
+      document.getElementById('t-list').innerHTML = Array.isArray(rows) && rows.length ? rows.map(t => `
         <div class="item">
           <div class="item-title">${t.title}</div>
-          <div class="item-sub">${t.description || ''}</div>
-          <span class="badge ${t.priority === 'high' ? 'high' : ''}">${t.priority === 'high' ? 'عاجل' : 'عادي'} • ${t.status}</span>
+          <div class="item-sub">${t.elevator_serial ? 'مصعد: ' + t.elevator_serial + ' • ' : ''}${t.description || ''}</div>
+          <div>
+            <span class="badge ${t.priority === 'high' ? 'high' : ''}">${t.priority === 'high' ? 'عاجل' : 'عادي'}</span>
+            <span class="badge ${t.status === 'resolved' ? 'ok' : (t.status === 'in_progress' ? 'warn' : '')}">${STATUS_LABELS[t.status] || t.status}</span>
+            ${t.assigned_name ? `<span class="badge">المكلّف: ${t.assigned_name}</span>` : ''}
+          </div>
+          ${t.resolution_note ? `<div class="item-sub" style="margin-top:4px; color:#166534;">تعليق الحل: ${t.resolution_note}</div>` : ''}
+          <div class="ticket-actions">
+            <select id="st-${t.id}">
+              <option value="open" ${t.status === 'open' ? 'selected' : ''}>مفتوح</option>
+              <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>جاري العمل</option>
+              <option value="resolved" ${t.status === 'resolved' ? 'selected' : ''}>تم الحل</option>
+            </select>
+            <input id="note-${t.id}" placeholder="اكتب تعليق أو تقرير الحل..." value="${(t.resolution_note || '').replace(/"/g, '&quot;')}" />
+            <button class="btn-sm btn-green" onclick="updateTicket(${t.id})">حفظ التحديث</button>
+          </div>
         </div>`).join('') : '<div class="empty">لا توجد بلاغات بعد</div>';
     }
 
     async function addTicket(e) {
       e.preventDefault();
-      const res = await fetch('/api/tickets', {
+      const assigned = document.getElementById('t-assign').value;
+      const res = await apiFetch('/api/tickets', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           elevator_id: Number(document.getElementById('t-elevator').value),
           title: document.getElementById('t-title').value,
           description: document.getElementById('t-desc').value,
-          priority: document.getElementById('t-priority').value
+          priority: document.getElementById('t-priority').value,
+          assigned_to: assigned ? Number(assigned) : null
         })
       });
-      if (res.ok) { e.target.reset(); setMsg('t-msg', 'تم تسجيل البلاغ بنجاح', true); loadTickets(); }
+      if (res.ok) { e.target.reset(); setMsg('t-msg', 'تم إرسال البلاغ بنجاح', true); loadTickets(); }
       else { setMsg('t-msg', 'حصل خطأ في البلاغ', false); }
+    }
+
+    async function updateTicket(id) {
+      const status = document.getElementById('st-' + id).value;
+      const resolution_note = document.getElementById('note-' + id).value;
+      const res = await apiFetch('/api/tickets/' + id, {
+        method: 'PATCH',
+        body: JSON.stringify({ status, resolution_note })
+      });
+      if (res.ok) { loadTickets(); }
     }
 
     checkHealth();

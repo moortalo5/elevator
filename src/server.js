@@ -193,6 +193,40 @@ async function initDB() {
     `);
     await client.query(`UPDATE spare_parts SET company_id = 1 WHERE company_id IS NULL;`);
 
+    // Seed fake demo company & 6 test accounts (idempotent)
+    let demoCompRes = await client.query(
+      `SELECT id FROM companies WHERE name = 'شركة تجريبية للاختبار' LIMIT 1`
+    );
+    let demoCompId;
+    if (demoCompRes.rows.length > 0) {
+      demoCompId = demoCompRes.rows[0].id;
+    } else {
+      const ins = await client.query(
+        `INSERT INTO companies (name, max_seats, subscription_status, expires_at)
+         VALUES ('شركة تجريبية للاختبار', 5, 'active', CURRENT_TIMESTAMP + INTERVAL '365 days')
+         RETURNING id`
+      );
+      demoCompId = ins.rows[0].id;
+    }
+
+    const demoUsers = [
+      { name: 'صاحب الشركة (تجريبي)', email: '000000', role: 'owner', pass: '000000', fin: true },
+      { name: 'المدير (تجريبي)', email: '111111', role: 'manager', pass: '111111', fin: false },
+      { name: 'مهندس ميكانيكا (تجريبي)', email: '222222', role: 'mechanical_eng', pass: '222222', fin: false },
+      { name: 'مهندس كهرباء (تجريبي)', email: '333333', role: 'electrical_eng', pass: '333333', fin: false },
+      { name: 'فني أعطال (تجريبي)', email: '444444', role: 'repair_tech', pass: '444444', fin: false },
+      { name: 'فني صيانة (تجريبي)', email: '555555', role: 'maintenance_tech', pass: '555555', fin: false }
+    ];
+
+    for (const u of demoUsers) {
+      const hash = await bcrypt.hash(u.pass, 10);
+      await client.query(
+        `INSERT INTO users (name, email, role, password_hash, company_id, can_view_finance)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (email) DO NOTHING`,
+        [u.name, u.email, u.role, hash, demoCompId, u.fin]
+      );
+    }
     console.log('✅ Database initialized and migrated successfully.');
   } catch (err) {
     console.error('❌ Database initialization error:', err);

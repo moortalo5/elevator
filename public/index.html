@@ -26,10 +26,7 @@
       --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -39,11 +36,10 @@
       padding-bottom: 84px;
     }
 
-    /* Header */
     header {
       background: var(--primary);
       color: #fff;
-      padding: 14px 16px;
+      padding: 13px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -54,39 +50,20 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
 
-    header .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    header .sub {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-    }
+    header h1 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+    header .sub { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
 
     .btn-logout {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 10px;
       padding: 7px 12px;
       font-size: 0.8rem;
       cursor: pointer;
     }
 
-    /* Container */
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px;
-    }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
 
     .card {
       background: var(--card);
@@ -97,15 +74,70 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
-    .card h2, .card h3 {
-      margin: 0 0 10px 0;
-      font-size: 1rem;
+    .card h2, .card h3 { margin: 0 0 10px 0; font-size: 1rem; }
+
+    .alert-banner {
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    /* Forms */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi .num { font-size: 1.25rem; font-weight: 800; }
+    .kpi .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .kpi.done .num { color: var(--success); }
+    .kpi.pending .num { color: var(--warning); }
+    .kpi.danger .num { color: var(--danger); }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: #334155;
       margin: 8px 0 4px;
@@ -113,14 +145,28 @@
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-family: inherit;
       background: #fff;
       color: var(--text);
       outline: none;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      transform: scale(1.2);
+      margin-left: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      margin: 10px 0 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -128,24 +174,11 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 70px;
-    }
+    textarea { resize: vertical; min-height: 66px; }
 
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
 
-    @media (max-width: 480px) {
-      .row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -153,54 +186,24 @@
       gap: 6px;
       border: none;
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
+      padding: 10px 13px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      transition: opacity 0.15s ease;
     }
+    .btn:active { opacity: 0.85; }
+    .btn-block { width: 100%; margin-top: 12px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success-soft { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; padding: 7px 11px; font-size: 0.8rem; }
+    .btn-danger-solid { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning-soft); color: #92400e; border: 1px solid #fde68a; }
+    .btn-secondary { background: #f1f5f9; color: #0f172a; border: 1px solid var(--border); }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
-    .btn:active {
-      opacity: 0.85;
-    }
-
-    .btn-block {
-      width: 100%;
-      margin-top: 12px;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-    }
-
-    .btn-danger-solid {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-warning {
-      background: var(--warning-soft);
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-
-    .btn-secondary {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid var(--border);
-    }
-
-    /* List Items */
     .item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -208,6 +211,9 @@
       margin-bottom: 10px;
       background: #fff;
     }
+
+    .item.clickable { cursor: pointer; }
+    .item.clickable:hover { border-color: #93c5fd; }
 
     .item-head {
       display: flex;
@@ -217,205 +223,104 @@
       margin-bottom: 6px;
     }
 
-    .item-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin: 0;
-    }
+    .item-title { font-weight: 700; font-size: 0.96rem; margin: 0; }
+    .item-meta { font-size: 0.83rem; color: var(--muted); margin: 3px 0; line-height: 1.5; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; align-items: center; }
 
-    .item-meta {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin: 3px 0;
-      line-height: 1.5;
-    }
-
-    .item-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* Badges */
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      margin-left: 4px;
+      margin-top: 3px;
     }
-
     .badge-blue { background: var(--accent-soft); color: var(--accent); }
     .badge-green { background: var(--success-soft); color: var(--success); }
     .badge-yellow { background: var(--warning-soft); color: var(--warning); }
     .badge-red { background: var(--danger-soft); color: var(--danger); }
 
-    /* Auth view */
-    .auth-wrap {
-      max-width: 440px;
-      margin: 32px auto;
-      padding: 0 14px;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .auth-wrap { max-width: 440px; margin: 32px auto; padding: 0 14px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .auth-tab {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; font-weight: 700; cursor: pointer;
     }
+    .auth-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .auth-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Bottom Nav */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around;
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       z-index: 30;
       box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
     }
 
     .nav-btn {
-      flex: 1;
-      background: none;
-      border: none;
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      font-family: inherit;
+      flex: 1; background: none; border: none; padding: 6px 2px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.72rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; font-family: inherit;
     }
+    .nav-btn .ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn.active { color: var(--accent); }
 
-    .nav-btn .ico {
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-    }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      z-index: 100;
-      display: none;
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.85rem; z-index: 120; display: none;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      max-width: 92vw;
-      text-align: center;
+      max-width: 92vw; text-align: center;
     }
-
     .toast.error { background: var(--danger); }
     .toast.success { background: var(--success); }
 
-    /* Bottom Sheet Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 90;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 90;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 560px;
+      background: #fff; width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto;
       border-radius: 20px 20px 0 0;
-      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      padding: 16px 16px calc(22px + env(safe-area-inset-bottom));
       box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
-      animation: slideUp 0.18s ease-out;
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-handle {
-      width: 42px;
-      height: 5px;
-      border-radius: 999px;
-      background: #cbd5e1;
-      margin: 0 auto 12px;
-    }
-
-    .modal-sheet h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-    }
-
-    .modal-sheet p {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
+    .modal-handle { width: 42px; height: 5px; border-radius: 999px; background: #cbd5e1; margin: 0 auto 12px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .hidden { display: none !important; }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 20px 10px;
-      font-size: 0.9rem;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 18px 8px; font-size: 0.88rem; }
 
     .seat-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--accent-soft); border: 1px solid #bfdbfe;
+      padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 0.86rem;
+    }
+
+    .report-pre {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #reportPrintArea, #reportPrintArea * { visibility: visible; }
+      #reportPrintArea {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: #fff;
+        padding: 20px;
+      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
@@ -426,14 +331,12 @@
   <!-- AUTH VIEW -->
   <div id="authView" class="auth-wrap hidden">
     <div class="card">
-      <h2 style="text-align:center; margin-bottom:6px;">نظام إدارة صيانة المصاعد</h2>
-      <p style="text-align:center; color:var(--muted); font-size:0.86rem; margin-top:0;">سجّل دخول أو أنشئ حساب شركتك</p>
-
+      <h2 style="text-align:center; margin-bottom:4px;">نظام إدارة صيانة المصاعد</h2>
+      <p style="text-align:center; color:var(--muted); font-size:0.85rem; margin-top:0;">سجّل دخول أو أنشئ حساب شركتك</p>
       <div class="auth-tabs">
         <button id="tabLoginBtn" class="auth-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
         <button id="tabRegisterBtn" class="auth-tab" onclick="switchAuthTab('register')">شركة جديدة</button>
       </div>
-
       <form id="loginForm">
         <label>البريد الإلكتروني</label>
         <input type="email" id="loginEmail" required placeholder="example@company.com" />
@@ -441,7 +344,6 @@
         <input type="password" id="loginPassword" required placeholder="••••••••" />
         <button type="submit" class="btn btn-primary btn-block">دخول</button>
       </form>
-
       <form id="registerForm" class="hidden">
         <label>اسم الشركة</label>
         <input type="text" id="regCompany" required placeholder="شركة النور للمصاعد" />
@@ -459,7 +361,7 @@
   <!-- APP VIEW -->
   <div id="appView" class="hidden">
     <header>
-      <div class="brand">
+      <div>
         <h1 id="headerCompany">صيانة المصاعد</h1>
         <div class="sub" id="headerUser"></div>
       </div>
@@ -467,11 +369,27 @@
     </header>
 
     <div class="container">
+      <!-- Smart Alerts -->
+      <div id="maintTodayBanner" class="alert-banner hidden">
+        <span id="maintTodayText"></span>
+        <button class="btn btn-warning btn-sm" onclick="goMaintToday()">عرض</button>
+      </div>
+      <div id="paymentDueBanner" class="alert-banner hidden" style="background:#fef2f2; border-color:#fca5a5; color:#991b1b;">
+        <span id="paymentDueText"></span>
+        <button class="btn btn-danger btn-sm" onclick="switchTab('customers')">مراجعة</button>
+      </div>
+
       <!-- CUSTOMERS TAB -->
-      <section id="tab-customers" class="tab-section">
-        <div class="card" id="customerFormCard">
+      <section id="tab-customers" class="tab-section hidden">
+        <div class="card">
           <h2>إضافة عميل جديد</h2>
           <form id="customerForm">
+            <label>نوع العميل (يتضاف تلقائي في القسم بتاعه)</label>
+            <select id="custType" onchange="toggleCustomerTypeFields()">
+              <option value="site">موقع جديد</option>
+              <option value="maintenance">صيانة</option>
+              <option value="both">الاثنين معًا (موقع + صيانة)</option>
+            </select>
             <label>اسم العميل</label>
             <input type="text" id="custName" required placeholder="مثال: محمد النجار" />
             <div class="row">
@@ -484,6 +402,45 @@
                 <input type="email" id="custEmail" placeholder="اختياري" />
               </div>
             </div>
+            <label>العنوان</label>
+            <input type="text" id="custAddress" placeholder="عنوان الموقع أو مصعد الصيانة" />
+
+            <div id="custMaintExtra" class="hidden">
+              <div class="row">
+                <div>
+                  <label>موعد الصيانة</label>
+                  <input type="date" id="custMaintDate" />
+                </div>
+                <div class="finance-only hidden">
+                  <label>مبلغ الصيانة الشهري</label>
+                  <input type="number" step="0.01" id="custMonthlyFee" placeholder="0" />
+                </div>
+              </div>
+            </div>
+
+            <div id="custFinanceExtra" class="finance-only hidden">
+              <div class="row">
+                <div>
+                  <label>إجمالي المبلغ المطلوب</label>
+                  <input type="number" step="0.01" id="custTotalAmount" placeholder="0" />
+                </div>
+                <div>
+                  <label>المدفوع حتى الآن</label>
+                  <input type="number" step="0.01" id="custPaidAmount" placeholder="0" />
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label>موعد الدفع القادم (تذكير)</label>
+                  <input type="date" id="custNextPayDate" />
+                </div>
+                <div>
+                  <label>ملاحظة مالية</label>
+                  <input type="text" id="custBillingNote" placeholder="اختياري" />
+                </div>
+              </div>
+            </div>
+
             <button type="submit" class="btn btn-primary btn-block">حفظ العميل</button>
           </form>
         </div>
@@ -497,28 +454,89 @@
       <!-- SITES TAB -->
       <section id="tab-sites" class="tab-section hidden">
         <div class="card" id="siteFormCard">
-          <h2>إضافة موقع جديد</h2>
+          <h2>إضافة موقع</h2>
           <form id="siteForm">
-            <label>العميل</label>
-            <select id="siteCustomer" required></select>
+            <div class="row">
+              <div>
+                <label>نوع العملية</label>
+                <select id="siteType">
+                  <option value="new">موقع جديد</option>
+                  <option value="followup">متابعة موقع</option>
+                </select>
+              </div>
+              <div>
+                <label>العميل</label>
+                <select id="siteCustomer"></select>
+              </div>
+            </div>
             <label>اسم الموقع / العقار</label>
             <input type="text" id="siteName" required placeholder="مثال: برج السلام" />
             <label>العنوان</label>
             <input type="text" id="siteAddress" placeholder="المدينة / الشارع" />
+            <div class="row">
+              <div>
+                <label>المرحلة الحالية</label>
+                <input type="text" id="siteStage" placeholder="تأسيس / ميكانيكا / كهرباء / تسليم" />
+              </div>
+              <div>
+                <label>عدد الأدوار</label>
+                <input type="number" id="siteFloors" placeholder="مثال: 10" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>هاتف مسؤول الموقع</label>
+                <input type="tel" id="siteContactPhone" placeholder="010..." />
+              </div>
+              <div>
+                <label>المهندس المسؤول</label>
+                <select id="siteAssignee"></select>
+              </div>
+            </div>
+            <label>ملاحظات</label>
+            <textarea id="siteNotes" placeholder="تفاصيل الموقع أو المتابعة..."></textarea>
             <button type="submit" class="btn btn-primary btn-block">حفظ الموقع</button>
           </form>
         </div>
 
         <div class="card">
-          <h3>قائمة المواقع (<span id="sitesCount">0</span>)</h3>
+          <h3>المواقع (<span id="sitesCount">0</span>)</h3>
           <div id="sitesList"></div>
         </div>
       </section>
 
-      <!-- ELEVATORS TAB -->
+      <!-- MAINTENANCE TAB (renamed from Elevators) -->
       <section id="tab-elevators" class="tab-section hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h2 style="margin:0;">تقرير الصيانة</h2>
+            <button id="resetCycleBtn" class="btn btn-secondary btn-sm hidden" onclick="resetMaintCycle()">دورة شهرية جديدة</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="num" id="kpiTotal">0</div><div class="lbl">الإجمالي</div></div>
+            <div class="kpi done"><div class="num" id="kpiDone">0</div><div class="lbl">تمت الصيانة</div></div>
+            <div class="kpi pending"><div class="num" id="kpiPending">0</div><div class="lbl">متبقي</div></div>
+          </div>
+          <div id="maintFinanceKpi" class="kpi-grid hidden" style="grid-template-columns:1fr 1fr;">
+            <div class="kpi done"><div class="num" id="kpiCollected">0</div><div class="lbl">تم تحصيله (شهري)</div></div>
+            <div class="kpi danger"><div class="num" id="kpiUnpaid">0</div><div class="lbl">لم يُحصّل بعد</div></div>
+          </div>
+          <div class="chips">
+            <button class="chip active" data-filter="all" onclick="setMaintFilter('all')">الكل</button>
+            <button class="chip" data-filter="pending" onclick="setMaintFilter('pending')">متبقي</button>
+            <button class="chip" data-filter="done" onclick="setMaintFilter('done')">تمت</button>
+            <button class="chip" data-filter="today" onclick="setMaintFilter('today')">مواعيد اليوم</button>
+          </div>
+        </div>
+
+        <!-- Manager Notes Inbox -->
+        <div class="card hidden" id="maintNotesCard">
+          <h3>مذكرات الصيانة الواردة للمدير (<span id="notesCount">0</span>)</h3>
+          <div id="maintNotesList"></div>
+        </div>
+
         <div class="card" id="elevatorFormCard">
-          <h2>إضافة مصعد صيانة</h2>
+          <h2>إضافة عميل صيانة</h2>
           <form id="elevatorForm">
             <label>العنوان</label>
             <input type="text" id="elevAddress" required placeholder="العنوان بالكامل" />
@@ -538,7 +556,7 @@
                 <select id="elevSite"></select>
               </div>
               <div>
-                <label>الحالة</label>
+                <label>حالة المصعد</label>
                 <select id="elevStatus">
                   <option value="active">يعمل</option>
                   <option value="maintenance">تحت الصيانة</option>
@@ -546,22 +564,45 @@
                 </select>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">حفظ مصعد الصيانة</button>
+            <div class="row finance-only hidden">
+              <div>
+                <label>مبلغ الصيانة الشهري</label>
+                <input type="number" step="0.01" id="elevFee" placeholder="0" />
+              </div>
+              <div>
+                <label>حالة التحصيل</label>
+                <select id="elevPayStatus">
+                  <option value="unpaid">لم يتم التحصيل</option>
+                  <option value="paid">تم التحصيل</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">حفظ عميل الصيانة</button>
           </form>
         </div>
 
         <div class="card">
-          <h3>مصاعد الصيانة (<span id="elevatorsCount">0</span>)</h3>
+          <h3>قائمة الصيانة (<span id="elevatorsCount">0</span>)</h3>
           <div id="elevatorsList"></div>
         </div>
       </section>
 
       <!-- TICKETS TAB -->
       <section id="tab-tickets" class="tab-section hidden">
+        <div class="card hidden" id="dailyReportBar">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <h3 style="margin:0;">التقرير اليومي للمدير</h3>
+              <div class="item-meta" style="margin:2px 0 0;">ملخص الصيانة والأعطال اليوم للواتساب أو الطباعة</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openDailyReport()">فتح التقرير</button>
+          </div>
+        </div>
+
         <div class="card" id="ticketFormCard">
-          <h2>تسجيل بلاغ / عطل</h2>
+          <h2>تسجيل عطل جديد</h2>
           <form id="ticketForm">
-            <label>عنوان البلاغ</label>
+            <label>عنوان العطل</label>
             <input type="text" id="ticketTitle" required placeholder="مثال: توقف المصعد في الدور الثالث" />
             <label>وصف العطل</label>
             <textarea id="ticketDesc" placeholder="تفاصيل إضافية..."></textarea>
@@ -583,12 +624,12 @@
               <label>تعيين لمهندس / فني</label>
               <select id="ticketAssignee"></select>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">إرسال البلاغ</button>
+            <button type="submit" class="btn btn-primary btn-block">إرسال العطل</button>
           </form>
         </div>
 
         <div class="card">
-          <h3>الأعطال والبلاغات (<span id="ticketsCount">0</span>)</h3>
+          <h3>الأعطال (<span id="ticketsCount">0</span>)</h3>
           <div id="ticketsList"></div>
         </div>
       </section>
@@ -617,13 +658,17 @@
               </div>
             </div>
             <label>الوظيفة</label>
-            <select id="memberRole" required>
+            <select id="memberRole" required onchange="toggleTeamFinanceCheckbox()">
               <option value="manager">مدير</option>
               <option value="mechanical_eng">مهندس ميكانيكا</option>
               <option value="electrical_eng">مهندس كهرباء</option>
               <option value="maintenance_tech">فني صيانة</option>
               <option value="repair_tech">فني أعطال</option>
             </select>
+            <div id="teamFinanceCheckWrap" class="check-row hidden">
+              <input type="checkbox" id="memberFinanceCheck" />
+              <label for="memberFinanceCheck" style="margin:0;">السماح للمدير برؤية وتعديل الحسابات المالية</label>
+            </div>
             <button type="submit" class="btn btn-primary btn-block">إضافة عضو للفريق</button>
           </form>
         </div>
@@ -637,16 +682,16 @@
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="customers" onclick="switchTab('customers')">
+      <button class="nav-btn hidden" id="navCustomersBtn" data-tab="customers" onclick="switchTab('customers')">
         <span class="ico">👥</span><span>العملاء</span>
       </button>
-      <button class="nav-btn" data-tab="sites" onclick="switchTab('sites')">
+      <button class="nav-btn hidden" id="navSitesBtn" data-tab="sites" onclick="switchTab('sites')">
         <span class="ico">🏢</span><span>المواقع</span>
       </button>
-      <button class="nav-btn" data-tab="elevators" onclick="switchTab('elevators')">
-        <span class="ico">🛗</span><span>المصاعد</span>
+      <button class="nav-btn hidden" id="navElevatorsBtn" data-tab="elevators" onclick="switchTab('elevators')">
+        <span class="ico">🧰</span><span>الصيانة</span>
       </button>
-      <button class="nav-btn" data-tab="tickets" onclick="switchTab('tickets')">
+      <button class="nav-btn" id="navTicketsBtn" data-tab="tickets" onclick="switchTab('tickets')">
         <span class="ico">🛠️</span><span>الأعطال</span>
       </button>
       <button class="nav-btn hidden" id="navTeamBtn" data-tab="team" onclick="switchTab('team')">
@@ -655,7 +700,7 @@
     </nav>
   </div>
 
-  <!-- GENERALIZED DELETE OPTIONS MODAL -->
+  <!-- DELETE OPTIONS MODAL -->
   <div id="deleteModal" class="modal-backdrop" onclick="if(event.target === this) closeDeleteModal()">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
@@ -666,6 +711,83 @@
         <button id="btnDeleteCascade" class="btn btn-danger-solid"></button>
         <button id="btnDeleteGoChild" class="btn btn-secondary"></button>
         <button class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER FINANCE MODAL -->
+  <div id="financeModal" class="modal-backdrop" onclick="if(event.target === this) closeFinanceModal()">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h3 id="finCustTitle">حساب العميل</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="num" id="finTotal">0</div><div class="lbl">المطلوب</div></div>
+        <div class="kpi done"><div class="num" id="finPaid">0</div><div class="lbl">المدفوع</div></div>
+        <div class="kpi danger"><div class="num" id="finRemain">0</div><div class="lbl">الباقي</div></div>
+      </div>
+
+      <form id="finSummaryForm">
+        <div class="row">
+          <div>
+            <label>إجمالي المبلغ المتفق عليه</label>
+            <input type="number" step="0.01" id="finEditTotal" />
+          </div>
+          <div>
+            <label>موعد الدفع القادم</label>
+            <input type="date" id="finEditNextDate" />
+          </div>
+        </div>
+        <label>ملاحظة مالية</label>
+        <input type="text" id="finEditNote" placeholder="تفاصيل الاتفاق..." />
+        <button type="submit" class="btn btn-secondary btn-block">تحديث بيانات الحساب</button>
+      </form>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+
+      <h3 style="margin-bottom:6px;">تسجيل دفعة جديدة</h3>
+      <form id="finPaymentForm">
+        <div class="row">
+          <div>
+            <label>مبلغ الدفعة</label>
+            <input type="number" step="0.01" id="payAmount" required placeholder="0" />
+          </div>
+          <div>
+            <label>تاريخ الدفع</label>
+            <input type="date" id="payDate" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>موعد الدفع القادم (اختياري)</label>
+            <input type="date" id="payNextDate" />
+          </div>
+          <div>
+            <label>ملاحظة</label>
+            <input type="text" id="payNote" placeholder="كاش / تحويل" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success btn-block">تسجيل الدفعة</button>
+      </form>
+
+      <h3 style="margin:14px 0 6px;">سجل الدفعات</h3>
+      <div id="finPaymentsList"></div>
+
+      <button class="btn btn-secondary btn-block" onclick="closeFinanceModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- DAILY REPORT MODAL -->
+  <div id="reportModal" class="modal-backdrop" onclick="if(event.target === this) closeDailyReport()">
+    <div class="modal-sheet">
+      <div class="modal-handle no-print"></div>
+      <div id="reportPrintArea">
+        <h3 style="margin-top:0;">التقرير اليومي للإدارة</h3>
+        <div id="dailyReportText" class="report-pre">جاري تحميل التقرير...</div>
+      </div>
+      <div class="modal-actions no-print">
+        <button class="btn btn-whatsapp" onclick="shareReportWhatsApp()">إرسال عبر واتساب</button>
+        <button class="btn btn-primary" onclick="window.print()">طباعة / حفظ PDF</button>
+        <button class="btn btn-secondary" onclick="closeDailyReport()">إغلاق</button>
       </div>
     </div>
   </div>
@@ -707,21 +829,31 @@
       customers: [],
       sites: [],
       elevators: [],
+      maintNotes: [],
+      maintSummary: { total: 0, done: 0, pending: 0, due_today: 0 },
+      maintFilter: 'all',
       tickets: [],
       team: [],
-      deleteTarget: null
+      deleteTarget: null,
+      activeFinanceCustomer: null,
+      lastReportText: ''
     };
 
-    function isManager() {
-      return state.user && ['owner', 'admin', 'manager'].includes(state.user.role);
-    }
+    const isOwner = () => state.user && ['owner', 'admin'].includes(state.user.role);
+    const isManager = () => state.user && ['owner', 'admin', 'manager'].includes(state.user.role);
+    const isEngineer = () => state.user && ['mechanical_eng', 'electrical_eng'].includes(state.user.role);
+    const isTech = () => state.user && ['maintenance_tech', 'repair_tech'].includes(state.user.role);
+    const canFinance = () => isOwner() || (state.user?.role === 'manager' && Boolean(state.user?.can_view_finance));
+    const todayStr = () => new Date().toISOString().slice(0, 10);
 
     function esc(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fmtMoney(n) {
+      return Number(n || 0).toLocaleString('ar-EG');
     }
 
     function showToast(msg, type = '') {
@@ -734,26 +866,18 @@
     }
 
     async function apiFetch(url, options = {}) {
-      const headers = {
-        'Content-Type': 'application/json',
-        ...(options.headers || {})
-      };
-      if (state.token) {
-        headers.Authorization = 'Bearer ' + state.token;
-      }
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (state.token) headers.Authorization = 'Bearer ' + state.token;
       const res = await fetch(url, { ...options, headers });
       let data = null;
       try { data = await res.json(); } catch (_) {}
-
       if (res.status === 401 && !url.includes('/api/auth/login')) {
         logout();
         throw new Error('انتهت الجلسة، سجل دخول مرة أخرى');
       }
-
       if (!res.ok) {
         const err = new Error((data && (data.error || data.message)) || 'حدث خطأ في الطلب');
         err.status = res.status;
-        err.data = data;
         throw err;
       }
       return data;
@@ -778,9 +902,7 @@
     }
 
     function logout() {
-      state.token = null;
-      state.user = null;
-      state.company = null;
+      state.token = null; state.user = null; state.company = null;
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       localStorage.removeItem('company');
@@ -800,9 +922,7 @@
         saveSession(data);
         showToast('أهلاً بك ' + (data.user?.name || ''), 'success');
         initView();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     });
 
     document.getElementById('registerForm').addEventListener('submit', async (e) => {
@@ -820,123 +940,190 @@
         saveSession(data);
         showToast('تم إنشاء الشركة بنجاح', 'success');
         initView();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     });
 
-    // ---------- Navigation ----------
+    // ---------- Navigation & Role Setup ----------
     function switchTab(tab) {
       document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
       const section = document.getElementById('tab-' + tab);
       if (section) section.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
-      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     }
 
-    function initView() {
+    function applyPermissionsUI() {
+      const mgr = isManager();
+      const eng = isEngineer();
+      const tech = isTech();
+      const fin = canFinance();
+
+      document.getElementById('navCustomersBtn').classList.toggle('hidden', !mgr);
+      document.getElementById('navSitesBtn').classList.toggle('hidden', !(mgr || eng));
+      document.getElementById('navElevatorsBtn').classList.toggle('hidden', !(mgr || tech));
+      document.getElementById('navTeamBtn').classList.toggle('hidden', !mgr);
+
+      document.getElementById('siteFormCard').classList.toggle('hidden', !mgr);
+      document.getElementById('elevatorFormCard').classList.toggle('hidden', !mgr);
+      document.getElementById('resetCycleBtn').classList.toggle('hidden', !mgr);
+      document.getElementById('maintNotesCard').classList.toggle('hidden', !mgr);
+      document.getElementById('dailyReportBar').classList.toggle('hidden', !mgr);
+      document.getElementById('ticketAssignWrap').classList.toggle('hidden', !mgr);
+
+      document.querySelectorAll('.finance-only').forEach(el => el.classList.toggle('hidden', !fin));
+      document.getElementById('maintFinanceKpi').classList.toggle('hidden', !fin);
+      toggleTeamFinanceCheckbox();
+    }
+
+    async function initView() {
       const loggedIn = Boolean(state.token && state.user);
       document.getElementById('authView').classList.toggle('hidden', loggedIn);
       document.getElementById('appView').classList.toggle('hidden', !loggedIn);
-
       if (!loggedIn) return;
+
+      // Refresh live permissions (e.g. if owner toggled manager finance access)
+      try {
+        const me = await apiFetch('/api/auth/me');
+        if (me?.user) {
+          state.user = me.user;
+          state.company = me.company;
+          localStorage.setItem('user', JSON.stringify(state.user));
+          localStorage.setItem('company', JSON.stringify(state.company));
+        }
+      } catch (_) {}
 
       document.getElementById('headerCompany').textContent = state.company?.name || 'نظام صيانة المصاعد';
       document.getElementById('headerUser').textContent =
         `${state.user.name || ''} • ${ROLE_LABELS[state.user.role] || state.user.role}`;
 
-      const mgr = isManager();
-      document.getElementById('navTeamBtn').classList.toggle('hidden', !mgr);
-      document.getElementById('ticketAssignWrap').classList.toggle('hidden', !mgr);
-      document.getElementById('customerFormCard').classList.toggle('hidden', !mgr);
-      document.getElementById('siteFormCard').classList.toggle('hidden', !mgr);
+      applyPermissionsUI();
+
+      if (isManager()) switchTab('customers');
+      else if (isEngineer()) switchTab('sites');
+      else switchTab('elevators');
 
       loadAllData();
     }
 
     async function loadAllData() {
-      try {
-        const reqs = [
-          apiFetch('/api/customers'),
-          apiFetch('/api/sites'),
-          apiFetch('/api/elevators'),
-          apiFetch('/api/tickets')
-        ];
-        if (isManager()) reqs.push(apiFetch('/api/auth/team'));
+      const mgr = isManager();
+      const eng = isEngineer();
+      const tech = isTech();
 
-        const results = await Promise.allSettled(reqs);
-
-        if (results[0].status === 'fulfilled') state.customers = results[0].value || [];
-        if (results[1].status === 'fulfilled') state.sites = results[1].value || [];
-        if (results[2].status === 'fulfilled') state.elevators = results[2].value || [];
-        if (results[3].status === 'fulfilled') state.tickets = results[3].value || [];
-
-        if (isManager() && results[4]?.status === 'fulfilled') {
-          const tData = results[4].value;
+      const tasks = [];
+      tasks.push(mgr ? apiFetch('/api/customers').then(d => state.customers = d || []) : Promise.resolve());
+      tasks.push((mgr || eng) ? apiFetch('/api/sites').then(d => state.sites = d || []) : Promise.resolve());
+      tasks.push((mgr || tech) ? apiFetch('/api/elevators').then(d => state.elevators = d || []) : Promise.resolve());
+      tasks.push((mgr || tech) ? apiFetch('/api/elevators/summary').then(d => state.maintSummary = d || state.maintSummary) : Promise.resolve());
+      tasks.push(mgr ? apiFetch('/api/elevators/notes').then(d => state.maintNotes = d || []) : Promise.resolve());
+      tasks.push(apiFetch('/api/tickets').then(d => state.tickets = d || []));
+      if (mgr) {
+        tasks.push(apiFetch('/api/auth/team').then(tData => {
           state.team = Array.isArray(tData) ? tData : (tData.members || []);
           const used = tData.used_seats ?? state.team.filter(m => m.role !== 'owner').length;
           const max = tData.max_seats ?? state.company?.max_seats ?? 5;
           document.getElementById('seatCounter').textContent = `${used} / ${max}`;
-          const exp = state.company?.expires_at
-            ? new Date(state.company.expires_at).toLocaleDateString('ar-EG')
-            : '';
-          document.getElementById('companyMeta').textContent =
-            exp ? `الحالة: ${state.company?.subscription_status || 'trial'} • ينتهي في: ${exp}` : '';
-        }
-
-        renderSelects();
-        renderCustomers();
-        renderSites();
-        renderElevators();
-        renderTickets();
-        if (isManager()) renderTeam();
-      } catch (err) {
-        showToast(err.message, 'error');
+          const exp = state.company?.expires_at ? new Date(state.company.expires_at).toLocaleDateString('ar-EG') : '';
+          document.getElementById('companyMeta').textContent = exp ? `الحالة: ${state.company?.subscription_status || 'trial'} • ينتهي في: ${exp}` : '';
+        }));
       }
+
+      await Promise.allSettled(tasks);
+
+      renderAlerts();
+      renderSelects();
+      if (mgr) renderCustomers();
+      if (mgr || eng) renderSites();
+      if (mgr || tech) { renderMaintenance(); renderMaintNotes(); }
+      renderTickets();
+      if (mgr) renderTeam();
+    }
+
+    function renderAlerts() {
+      const due = state.maintSummary?.due_today || 0;
+      const mBanner = document.getElementById('maintTodayBanner');
+      if ((isManager() || isTech()) && due > 0) {
+        document.getElementById('maintTodayText').textContent = `🔔 عندك النهارده (${due}) عملاء موعد صيانتهم اليوم`;
+        mBanner.classList.remove('hidden');
+      } else {
+        mBanner.classList.add('hidden');
+      }
+
+      const pBanner = document.getElementById('paymentDueBanner');
+      if (canFinance()) {
+        const t = todayStr();
+        const duePays = state.customers.filter(c => {
+          const rem = Number(c.remaining_amount ?? (Number(c.total_amount || 0) - Number(c.paid_amount || 0)));
+          return c.next_payment_date && String(c.next_payment_date).slice(0, 10) <= t && rem > 0;
+        });
+        if (duePays.length > 0) {
+          document.getElementById('paymentDueText').textContent = `💰 تذكير تحصيل: (${duePays.length}) عملاء موعد دفعهم حان أو متأخر`;
+          pBanner.classList.remove('hidden');
+        } else {
+          pBanner.classList.add('hidden');
+        }
+      } else {
+        pBanner.classList.add('hidden');
+      }
+    }
+
+    function goMaintToday() {
+      switchTab('elevators');
+      setMaintFilter('today');
     }
 
     function renderSelects() {
-      const custSel = document.getElementById('siteCustomer');
-      custSel.innerHTML = '<option value="">اختر العميل</option>' +
+      document.getElementById('siteCustomer').innerHTML =
+        '<option value="">بدون عميل محدد</option>' +
         state.customers.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
 
-      const siteSel = document.getElementById('elevSite');
-      siteSel.innerHTML = '<option value="">بدون موقع محدد</option>' +
+      const engOpts = '<option value="">غير معين</option>' +
+        state.team.map(m => `<option value="${m.id}">${esc(m.name)} (${ROLE_LABELS[m.role] || m.role})</option>`).join('');
+      document.getElementById('siteAssignee').innerHTML = engOpts;
+      document.getElementById('ticketAssignee').innerHTML = engOpts;
+
+      document.getElementById('elevSite').innerHTML =
+        '<option value="">بدون موقع محدد</option>' +
         state.sites.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
 
-      const elevSel = document.getElementById('ticketElevator');
-      elevSel.innerHTML = '<option value="">بدون مصعد محدد</option>' +
-        state.elevators.map(e =>
-          `<option value="${e.id}">${esc(e.address || e.serial_number || ('مصعد #' + e.id))}</option>`
-        ).join('');
-
-      const assignSel = document.getElementById('ticketAssignee');
-      assignSel.innerHTML = '<option value="">غير معين</option>' +
-        state.team.map(m =>
-          `<option value="${m.id}">${esc(m.name)} (${ROLE_LABELS[m.role] || m.role})</option>`
-        ).join('');
+      document.getElementById('ticketElevator').innerHTML =
+        '<option value="">بدون مصعد محدد</option>' +
+        state.elevators.map(e => `<option value="${e.id}">${esc(e.address || ('مصعد #' + e.id))}</option>`).join('');
     }
 
     // ---------- Customers ----------
+    function toggleCustomerTypeFields() {
+      const val = document.getElementById('custType').value;
+      document.getElementById('custMaintExtra').classList.toggle('hidden', val === 'site');
+    }
+
     function renderCustomers() {
       document.getElementById('customersCount').textContent = state.customers.length;
       const box = document.getElementById('customersList');
-      if (!state.customers.length) {
-        box.innerHTML = '<div class="empty">لا يوجد عملاء مسجلين بعد.</div>';
-        return;
-      }
-      box.innerHTML = state.customers.map(c => `
-        <div class="item">
-          <div class="item-head">
-            <div class="item-title">${esc(c.name)}</div>
-            ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('customers', ${c.id}, '${esc(c.name)}')">حذف</button>` : ''}
+      if (!state.customers.length) { box.innerHTML = '<div class="empty">لا يوجد عملاء مسجلين بعد.</div>'; return; }
+
+      const fin = canFinance();
+      const typeMap = { maintenance: 'صيانة', site: 'موقع', both: 'موقع + صيانة' };
+
+      box.innerHTML = state.customers.map(c => {
+        const rem = Number(c.remaining_amount ?? (Number(c.total_amount || 0) - Number(c.paid_amount || 0)));
+        const nextDt = c.next_payment_date ? String(c.next_payment_date).slice(0, 10) : '';
+        const overdue = nextDt && nextDt <= todayStr() && rem > 0;
+        return `
+          <div class="item ${fin ? 'clickable' : ''}" ${fin ? `onclick="openFinanceModal(${c.id})"` : ''}>
+            <div class="item-head">
+              <div>
+                <div class="item-title">${esc(c.name)}</div>
+                <span class="badge badge-blue">${typeMap[c.customer_type] || 'موقع'}</span>
+                ${fin && overdue ? '<span class="badge badge-red">موعد دفع مستحق</span>' : ''}
+              </div>
+              <button class="btn btn-danger" onclick="event.stopPropagation(); deleteRecord('customers', ${c.id}, '${esc(c.name)}')">حذف</button>
+            </div>
+            ${c.phone ? `<div class="item-meta">📞 ${esc(c.phone)}</div>` : ''}
+            ${fin ? `<div class="item-meta">💰 المطلوب: ${fmtMoney(c.total_amount)} • المدفوع: ${fmtMoney(c.paid_amount)} • <strong>الباقي: ${fmtMoney(rem)}</strong></div>` : ''}
+            ${fin && nextDt ? `<div class="item-meta">📅 موعد الدفع القادم: ${nextDt}</div>` : ''}
           </div>
-          ${c.phone ? `<div class="item-meta">📞 ${esc(c.phone)}</div>` : ''}
-          ${c.email ? `<div class="item-meta">✉️ ${esc(c.email)}</div>` : ''}
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     document.getElementById('customerForm').addEventListener('submit', async (e) => {
@@ -945,40 +1132,152 @@
         await apiFetch('/api/customers', {
           method: 'POST',
           body: JSON.stringify({
+            customer_type: document.getElementById('custType').value,
             name: document.getElementById('custName').value.trim(),
             phone: document.getElementById('custPhone').value.trim(),
-            email: document.getElementById('custEmail').value.trim()
+            email: document.getElementById('custEmail').value.trim(),
+            address: document.getElementById('custAddress').value.trim(),
+            maintenance_date: document.getElementById('custMaintDate').value || null,
+            monthly_fee: document.getElementById('custMonthlyFee').value || 0,
+            total_amount: document.getElementById('custTotalAmount').value || 0,
+            paid_amount: document.getElementById('custPaidAmount').value || 0,
+            next_payment_date: document.getElementById('custNextPayDate').value || null,
+            billing_note: document.getElementById('custBillingNote').value.trim()
           })
         });
         e.target.reset();
-        showToast('تم إضافة العميل', 'success');
+        toggleCustomerTypeFields();
+        showToast('تم إضافة العميل وتوجيهه تلقائيًا لقسمه', 'success');
         loadAllData();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    // ---------- Customer Finance Modal ----------
+    async function openFinanceModal(customerId) {
+      const cust = state.customers.find(c => c.id === customerId);
+      if (!cust) return;
+      state.activeFinanceCustomer = cust;
+
+      document.getElementById('finCustTitle').textContent = `حساب العميل: ${cust.name}`;
+      const tot = Number(cust.total_amount || 0);
+      const paid = Number(cust.paid_amount || 0);
+      document.getElementById('finTotal').textContent = fmtMoney(tot);
+      document.getElementById('finPaid').textContent = fmtMoney(paid);
+      document.getElementById('finRemain').textContent = fmtMoney(tot - paid);
+
+      document.getElementById('finEditTotal').value = tot || '';
+      document.getElementById('finEditNextDate').value = cust.next_payment_date ? String(cust.next_payment_date).slice(0, 10) : '';
+      document.getElementById('finEditNote').value = cust.billing_note || '';
+      document.getElementById('payDate').value = todayStr();
+
+      document.getElementById('financeModal').classList.add('open');
+      loadPaymentsList(customerId);
+    }
+
+    function closeFinanceModal() {
+      document.getElementById('financeModal').classList.remove('open');
+      state.activeFinanceCustomer = null;
+    }
+
+    async function loadPaymentsList(customerId) {
+      const box = document.getElementById('finPaymentsList');
+      box.innerHTML = '<div class="item-meta">جاري التحميل...</div>';
+      try {
+        const list = await apiFetch(`/api/customers/${customerId}/payments`);
+        if (!list.length) { box.innerHTML = '<div class="empty">لا توجد دفعات مسجلة بعد.</div>'; return; }
+        box.innerHTML = list.map(p => `
+          <div class="item" style="padding:9px 11px;">
+            <div class="item-head" style="margin:0;">
+              <strong>+ ${fmtMoney(p.amount)}</strong>
+              <span class="item-meta">${String(p.payment_date || '').slice(0, 10)}</span>
+            </div>
+            ${p.note ? `<div class="item-meta">${esc(p.note)}</div>` : ''}
+          </div>
+        `).join('');
+      } catch (err) { box.innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
+    }
+
+    document.getElementById('finSummaryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.activeFinanceCustomer) return;
+      try {
+        await apiFetch(`/api/customers/${state.activeFinanceCustomer.id}/finance`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            total_amount: document.getElementById('finEditTotal').value || 0,
+            next_payment_date: document.getElementById('finEditNextDate').value || null,
+            billing_note: document.getElementById('finEditNote').value.trim()
+          })
+        });
+        showToast('تم تحديث بيانات الحساب', 'success');
+        await loadAllData();
+        openFinanceModal(state.activeFinanceCustomer.id);
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    document.getElementById('finPaymentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.activeFinanceCustomer) return;
+      try {
+        await apiFetch(`/api/customers/${state.activeFinanceCustomer.id}/payments`, {
+          method: 'POST',
+          body: JSON.stringify({
+            amount: document.getElementById('payAmount').value,
+            payment_date: document.getElementById('payDate').value || null,
+            next_payment_date: document.getElementById('payNextDate').value || null,
+            note: document.getElementById('payNote').value.trim()
+          })
+        });
+        e.target.reset();
+        showToast('تم تسجيل الدفعة', 'success');
+        await loadAllData();
+        openFinanceModal(state.activeFinanceCustomer.id);
+      } catch (err) { showToast(err.message, 'error'); }
     });
 
     // ---------- Sites ----------
     function renderSites() {
       document.getElementById('sitesCount').textContent = state.sites.length;
       const box = document.getElementById('sitesList');
-      if (!state.sites.length) {
-        box.innerHTML = '<div class="empty">لا توجد مواقع مسجلة بعد.</div>';
-        return;
-      }
-      box.innerHTML = state.sites.map(s => {
-        const cust = state.customers.find(c => c.id === s.customer_id);
-        return `
-          <div class="item">
-            <div class="item-head">
+      if (!state.sites.length) { box.innerHTML = '<div class="empty">لا توجد مواقع مسجلة بعد.</div>'; return; }
+
+      box.innerHTML = state.sites.map(s => `
+        <div class="item">
+          <div class="item-head">
+            <div>
               <div class="item-title">${esc(s.name)}</div>
-              ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('sites', ${s.id}, '${esc(s.name)}')">حذف</button>` : ''}
+              <span class="badge ${s.site_type === 'followup' ? 'badge-yellow' : 'badge-blue'}">
+                ${s.site_type === 'followup' ? 'متابعة موقع' : 'موقع جديد'}
+              </span>
+              ${s.stage ? `<span class="badge badge-green">${esc(s.stage)}</span>` : ''}
             </div>
-            <div class="item-meta">👤 العميل: ${esc(s.customer_name || cust?.name || 'غير مرتبط بعميل')}</div>
-            ${s.address ? `<div class="item-meta">📍 ${esc(s.address)}</div>` : ''}
+            ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('sites', ${s.id}, '${esc(s.name)}')">حذف</button>` : ''}
           </div>
-        `;
-      }).join('');
+          ${s.customer_name ? `<div class="item-meta">👤 العميل: ${esc(s.customer_name)}</div>` : ''}
+          ${s.address ? `<div class="item-meta">📍 ${esc(s.address)}</div>` : ''}
+          ${s.floors_count ? `<div class="item-meta">🏗️ عدد الأدوار: ${s.floors_count}</div>` : ''}
+          ${s.contact_phone ? `<div class="item-meta">📞 مسؤول الموقع: ${esc(s.contact_phone)}</div>` : ''}
+          ${s.assigned_name ? `<div class="item-meta">👷 المهندس: ${esc(s.assigned_name)}</div>` : ''}
+          ${s.notes ? `<div class="item-meta">📝 ${esc(s.notes)}</div>` : ''}
+          <div class="item-actions">
+            <button class="btn btn-secondary btn-sm" onclick="updateSiteFollowup(${s.id})">تحديث المرحلة / ملاحظة</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function updateSiteFollowup(id) {
+      const stage = prompt('المرحلة الحالية للموقع (مثال: تركيب سكك / كهرباء / تسليم):');
+      if (stage === null) return;
+      const notes = prompt('ملاحظة المتابعة:');
+      try {
+        await apiFetch(`/api/sites/${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ site_type: 'followup', stage: stage.trim(), notes: notes !== null ? notes.trim() : undefined })
+        });
+        showToast('تم تحديث متابعة الموقع', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     document.getElementById('siteForm').addEventListener('submit', async (e) => {
@@ -987,46 +1286,169 @@
         await apiFetch('/api/sites', {
           method: 'POST',
           body: JSON.stringify({
+            site_type: document.getElementById('siteType').value,
             customer_id: Number(document.getElementById('siteCustomer').value) || null,
             name: document.getElementById('siteName').value.trim(),
-            address: document.getElementById('siteAddress').value.trim()
+            address: document.getElementById('siteAddress').value.trim(),
+            stage: document.getElementById('siteStage').value.trim(),
+            floors_count: document.getElementById('siteFloors').value || null,
+            contact_phone: document.getElementById('siteContactPhone').value.trim(),
+            assigned_to: Number(document.getElementById('siteAssignee').value) || null,
+            notes: document.getElementById('siteNotes').value.trim()
           })
         });
         e.target.reset();
         showToast('تم إضافة الموقع', 'success');
         loadAllData();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     });
 
-    // ---------- Elevators ----------
-    function renderElevators() {
-      document.getElementById('elevatorsCount').textContent = state.elevators.length;
-      const box = document.getElementById('elevatorsList');
-      if (!state.elevators.length) {
-        box.innerHTML = '<div class="empty">لا توجد مصاعد صيانة مسجلة بعد.</div>';
-        return;
+    // ---------- Maintenance (Elevators) ----------
+    function setMaintFilter(f) {
+      state.maintFilter = f;
+      document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.toggle('active', c.dataset.filter === f));
+      renderMaintenance();
+    }
+
+    function renderMaintenance() {
+      const s = state.maintSummary || {};
+      document.getElementById('kpiTotal').textContent = s.total || 0;
+      document.getElementById('kpiDone').textContent = s.done || 0;
+      document.getElementById('kpiPending').textContent = s.pending || 0;
+      if (canFinance()) {
+        document.getElementById('kpiCollected').textContent = fmtMoney(s.collected_amount);
+        document.getElementById('kpiUnpaid').textContent = fmtMoney(s.unpaid_amount);
       }
-      box.innerHTML = state.elevators.map(e => {
+
+      const t = todayStr();
+      let items = [...state.elevators];
+      if (state.maintFilter === 'done') items = items.filter(e => e.maintenance_status === 'done');
+      else if (state.maintFilter === 'pending') items = items.filter(e => e.maintenance_status !== 'done');
+      else if (state.maintFilter === 'today') items = items.filter(e => String(e.maintenance_date || '').slice(0, 10) === t);
+
+      document.getElementById('elevatorsCount').textContent = items.length;
+      const box = document.getElementById('elevatorsList');
+      if (!items.length) { box.innerHTML = '<div class="empty">لا توجد سجلات صيانة مطابقة.</div>'; return; }
+
+      const fin = canFinance();
+      box.innerHTML = items.map(e => {
         const st = STATUS_LABELS[e.status] || { text: e.status || 'يعمل', cls: 'badge-green' };
-        const site = state.sites.find(s => s.id === e.site_id);
+        const isDone = e.maintenance_status === 'done';
         const dt = e.maintenance_date ? String(e.maintenance_date).slice(0, 10) : '';
+        const isDueToday = dt === t && !isDone;
+        const paid = e.payment_status === 'paid';
         return `
           <div class="item">
             <div class="item-head">
               <div>
-                <div class="item-title">${esc(e.address || e.serial_number || ('مصعد #' + e.id))}</div>
-                <span class="badge ${st.cls}" style="margin-top:4px;">${st.text}</span>
+                <div class="item-title">${esc(e.address || ('مصعد #' + e.id))}</div>
+                <span class="badge ${isDone ? 'badge-green' : 'badge-yellow'}">${isDone ? 'تمت الصيانة ✅' : 'متبقي'}</span>
+                ${isDueToday ? '<span class="badge badge-red">موعد اليوم</span>' : ''}
+                <span class="badge ${st.cls}">${st.text}</span>
               </div>
               ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('elevators', ${e.id}, '${esc(e.address || ('مصعد #' + e.id))}')">حذف</button>` : ''}
             </div>
             ${e.client_phone ? `<div class="item-meta">📞 هاتف العميل: ${esc(e.client_phone)}</div>` : ''}
-            ${dt ? `<div class="item-meta">📅 موعد الصيانة: ${esc(dt)}</div>` : ''}
-            ${(e.site_name || site?.name) ? `<div class="item-meta">🏢 الموقع: ${esc(e.site_name || site.name)}</div>` : ''}
+            ${dt ? `<div class="item-meta">📅 موعد الصيانة: ${dt}</div>` : ''}
+            ${e.site_name ? `<div class="item-meta">🏢 الموقع: ${esc(e.site_name)}</div>` : ''}
+            ${fin ? `<div class="item-meta">💰 الصيانة الشهرية: <strong>${fmtMoney(e.monthly_fee)}</strong> • <span class="badge ${paid ? 'badge-green' : 'badge-red'}">${paid ? 'تم التحصيل' : 'لم يتم التحصيل'}</span></div>` : ''}
+            <div class="item-actions">
+              <button class="btn ${isDone ? 'btn-secondary' : 'btn-success-soft'} btn-sm"
+                onclick="toggleMaintDone(${e.id}, '${isDone ? 'pending' : 'done'}')">
+                ${isDone ? 'إرجاع لمتبقي' : 'تمت الصيانة ✅'}
+              </button>
+              <button class="btn btn-warning btn-sm" onclick="sendMaintNote(${e.id})">مذكرة / إبلاغ</button>
+              ${fin ? `<button class="btn ${paid ? 'btn-secondary' : 'btn-primary'} btn-sm"
+                onclick="toggleMaintPaid(${e.id}, '${paid ? 'unpaid' : 'paid'}')">
+                ${paid ? 'إلغاء التحصيل' : 'تأكيد التحصيل 💰'}
+              </button>` : ''}
+            </div>
           </div>
         `;
       }).join('');
+    }
+
+    function renderMaintNotes() {
+      const openNotes = state.maintNotes.filter(n => !n.ticket_id);
+      document.getElementById('notesCount').textContent = openNotes.length;
+      const box = document.getElementById('maintNotesList');
+      if (!openNotes.length) { box.innerHTML = '<div class="empty">لا توجد مذكرات صيانة جديدة.</div>'; return; }
+
+      const teamOpts = '<option value="">اختر المختص</option>' +
+        state.team.map(m => `<option value="${m.id}">${esc(m.name)} (${ROLE_LABELS[m.role] || m.role})</option>`).join('');
+
+      box.innerHTML = openNotes.map(n => `
+        <div class="item">
+          <div class="item-title">📝 ${esc(n.elevator_address || ('مصعد #' + n.elevator_id))}</div>
+          <div class="item-meta">${esc(n.note)}</div>
+          <div class="item-meta">مرسلة من: ${esc(n.done_by_name || 'فني')}</div>
+          <div class="item-actions">
+            <select id="fwdSel-${n.id}" style="flex:1; min-width:130px; padding:7px;">${teamOpts}</select>
+            <button class="btn btn-primary btn-sm" onclick="forwardNote(${n.id})">تحويل للأعطال</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function forwardNote(noteId) {
+      const assigned_to = Number(document.getElementById('fwdSel-' + noteId).value) || null;
+      try {
+        await apiFetch(`/api/elevators/notes/${noteId}/forward`, {
+          method: 'POST',
+          body: JSON.stringify({ assigned_to, priority: 'high' })
+        });
+        showToast('تم تحويل المذكرة لقسم الأعطال بنجاح', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    async function toggleMaintDone(id, nextStatus) {
+      try {
+        await apiFetch(`/api/elevators/${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ maintenance_status: nextStatus })
+        });
+        showToast(nextStatus === 'done' ? 'تم تسجيل الصيانة ✅' : 'تم الإرجاع لمتبقي', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    async function toggleMaintPaid(id, nextPay) {
+      try {
+        await apiFetch(`/api/elevators/${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ payment_status: nextPay })
+        });
+        showToast(nextPay === 'paid' ? 'تم تأكيد التحصيل' : 'تم التعديل لغير محصّل', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    async function sendMaintNote(id) {
+      const note = prompt('اكتب الملاحظة أو البلاغ لإرساله للمدير:');
+      if (!note || !note.trim()) return;
+      try {
+        await apiFetch(`/api/elevators/${id}/note`, {
+          method: 'POST',
+          body: JSON.stringify({ note: note.trim() })
+        });
+        showToast('تم إرسال المذكرة للمدير', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    async function resetMaintCycle() {
+      const ok = confirm('بدء دورة صيانة جديدة (تحويل كل المصاعد إلى متبقي)؟');
+      if (!ok) return;
+      const resetPayments = canFinance() ? confirm('هل تريد أيضًا تصفير حالة التحصيل الشهري إلى «لم يتم التحصيل»؟') : false;
+      try {
+        await apiFetch('/api/elevators/reset-cycle', {
+          method: 'POST',
+          body: JSON.stringify({ reset_payments: resetPayments })
+        });
+        showToast('تم بدء دورة شهرية جديدة', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     document.getElementById('elevatorForm').addEventListener('submit', async (e) => {
@@ -1039,25 +1461,23 @@
             client_phone: document.getElementById('elevPhone').value.trim(),
             maintenance_date: document.getElementById('elevDate').value,
             site_id: Number(document.getElementById('elevSite').value) || null,
-            status: document.getElementById('elevStatus').value
+            status: document.getElementById('elevStatus').value,
+            monthly_fee: document.getElementById('elevFee').value || 0,
+            payment_status: document.getElementById('elevPayStatus').value
           })
         });
         e.target.reset();
-        showToast('تم إضافة مصعد الصيانة', 'success');
+        showToast('تم إضافة عميل الصيانة', 'success');
         loadAllData();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     });
 
-    // ---------- Tickets ----------
+    // ---------- Tickets & Daily Report ----------
     function renderTickets() {
       document.getElementById('ticketsCount').textContent = state.tickets.length;
       const box = document.getElementById('ticketsList');
-      if (!state.tickets.length) {
-        box.innerHTML = '<div class="empty">لا توجد أعطال أو بلاغات حالياً.</div>';
-        return;
-      }
+      if (!state.tickets.length) { box.innerHTML = '<div class="empty">لا توجد أعطال حالياً.</div>'; return; }
+
       box.innerHTML = state.tickets.map(t => {
         const st = TICKET_STATUS[t.status] || { text: t.status, cls: 'badge-blue' };
         const pr = PRIORITY_LABELS[t.priority] || { text: t.priority, cls: 'badge-blue' };
@@ -1066,26 +1486,24 @@
             <div class="item-head">
               <div>
                 <div class="item-title">${esc(t.title)}</div>
-                <div style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;">
-                  <span class="badge ${st.cls}">${st.text}</span>
-                  <span class="badge ${pr.cls}">أولوية: ${pr.text}</span>
-                </div>
+                <span class="badge ${st.cls}">${st.text}</span>
+                <span class="badge ${pr.cls}">أولوية: ${pr.text}</span>
+                ${t.source_type === 'maintenance_note' ? '<span class="badge badge-yellow">من مذكرة صيانة</span>' : ''}
               </div>
               ${isManager() ? `<button class="btn btn-danger" onclick="deleteRecord('tickets', ${t.id}, '${esc(t.title)}')">حذف</button>` : ''}
             </div>
             ${t.description ? `<div class="item-meta">${esc(t.description)}</div>` : ''}
-            ${t.elevator_address ? `<div class="item-meta">🛗 ${esc(t.elevator_address)} ${t.elevator_phone ? '• ' + esc(t.elevator_phone) : ''}</div>` : ''}
+            ${t.elevator_address ? `<div class="item-meta">🧰 ${esc(t.elevator_address)} ${t.elevator_phone ? '• ' + esc(t.elevator_phone) : ''}</div>` : ''}
             ${t.assigned_name ? `<div class="item-meta">👷 معين إلى: ${esc(t.assigned_name)}</div>` : ''}
             ${t.resolution_note ? `<div class="item-meta">📝 ملاحظة الحل: ${esc(t.resolution_note)}</div>` : ''}
-
             <div class="item-actions">
-              <select style="flex:1; min-width:130px; padding:8px;" onchange="updateTicket(${t.id}, { status: this.value })">
+              <select style="flex:1; min-width:130px; padding:7px;" onchange="updateTicket(${t.id}, { status: this.value })">
                 <option value="open" ${t.status === 'open' ? 'selected' : ''}>مفتوح</option>
                 <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>جاري العمل</option>
                 <option value="resolved" ${t.status === 'resolved' ? 'selected' : ''}>تم الإصلاح</option>
                 <option value="closed" ${t.status === 'closed' ? 'selected' : ''}>مغلق</option>
               </select>
-              <button class="btn btn-secondary" onclick="promptResolutionNote(${t.id})">ملاحظة</button>
+              <button class="btn btn-secondary btn-sm" onclick="promptResolutionNote(${t.id})">ملاحظة</button>
             </div>
           </div>
         `;
@@ -1094,22 +1512,15 @@
 
     async function updateTicket(id, payload) {
       try {
-        await apiFetch('/api/tickets/' + id, {
-          method: 'PATCH',
-          body: JSON.stringify(payload)
-        });
-        showToast('تم تحديث البلاغ', 'success');
+        await apiFetch('/api/tickets/' + id, { method: 'PATCH', body: JSON.stringify(payload) });
+        showToast('تم تحديث العطل', 'success');
         loadAllData();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     function promptResolutionNote(id) {
       const note = prompt('اكتب ملاحظة الإصلاح / التحديث:');
-      if (note !== null) {
-        updateTicket(id, { resolution_note: note.trim() });
-      }
+      if (note !== null) updateTicket(id, { resolution_note: note.trim() });
     }
 
     document.getElementById('ticketForm').addEventListener('submit', async (e) => {
@@ -1121,37 +1532,115 @@
           elevator_id: Number(document.getElementById('ticketElevator').value) || null,
           priority: document.getElementById('ticketPriority').value
         };
-        if (isManager()) {
-          body.assigned_to = Number(document.getElementById('ticketAssignee').value) || null;
-        }
-        await apiFetch('/api/tickets', {
-          method: 'POST',
-          body: JSON.stringify(body)
-        });
+        if (isManager()) body.assigned_to = Number(document.getElementById('ticketAssignee').value) || null;
+        await apiFetch('/api/tickets', { method: 'POST', body: JSON.stringify(body) });
         e.target.reset();
-        showToast('تم تسجيل البلاغ', 'success');
+        showToast('تم تسجيل العطل', 'success');
         loadAllData();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     });
 
+    async function openDailyReport() {
+      document.getElementById('reportModal').classList.add('open');
+      const box = document.getElementById('dailyReportText');
+      box.textContent = 'جاري تجهيز التقرير...';
+      try {
+        const r = await apiFetch('/api/tickets/daily-report');
+        const lines = [];
+        lines.push(`📊 التقرير اليومي — ${state.company?.name || ''}`);
+        lines.push(`📅 التاريخ: ${r.date}`);
+        lines.push('');
+        lines.push(`🧰 الصيانة:`);
+        lines.push(`• الإجمالي: ${r.maintenance.total}`);
+        lines.push(`• تم إنجازه: ${r.maintenance.done}`);
+        lines.push(`• المتبقي: ${r.maintenance.pending}`);
+        lines.push(`• متبقي موعده اليوم: ${r.maintenance.due_today}`);
+        if (r.done_today_list?.length) {
+          lines.push('✅ تمت صيانتها اليوم:');
+          r.done_today_list.forEach(i => lines.push(`  - ${i.address || ''} ${i.client_phone ? '(' + i.client_phone + ')' : ''}`));
+        }
+        lines.push('');
+        lines.push(`🛠️ الأعطال:`);
+        lines.push(`• مفتوحة: ${r.tickets.open_count}`);
+        lines.push(`• جاري العمل: ${r.tickets.in_progress_count}`);
+        lines.push(`• تم إصلاحها اليوم: ${r.tickets.resolved_today}`);
+        lines.push(`• جديدة اليوم: ${r.tickets.created_today}`);
+        if (r.today_tickets?.length) {
+          lines.push('📌 تفاصيل أعطال اليوم:');
+          r.today_tickets.forEach(t => {
+            lines.push(`  - ${t.title} [${TICKET_STATUS[t.status]?.text || t.status}]${t.assigned_name ? ' — ' + t.assigned_name : ''}`);
+          });
+        }
+        state.lastReportText = lines.join('\n');
+        box.textContent = state.lastReportText;
+      } catch (err) {
+        box.textContent = 'تعذر تحميل التقرير: ' + err.message;
+      }
+    }
+
+    function closeDailyReport() {
+      document.getElementById('reportModal').classList.remove('open');
+    }
+
+    function shareReportWhatsApp() {
+      if (!state.lastReportText) return;
+      window.open('https://wa.me/?text=' + encodeURIComponent(state.lastReportText), '_blank');
+    }
+
     // ---------- Team ----------
+    function toggleTeamFinanceCheckbox() {
+      const show = isOwner() && document.getElementById('memberRole').value === 'manager';
+      document.getElementById('teamFinanceCheckWrap').classList.toggle('hidden', !show);
+    }
+
     function renderTeam() {
       const box = document.getElementById('teamList');
-      if (!state.team.length) {
-        box.innerHTML = '<div class="empty">لا يوجد أعضاء فريق بعد.</div>';
-        return;
-      }
-      box.innerHTML = state.team.map(m => `
-        <div class="item">
-          <div class="item-head">
-            <div class="item-title">${esc(m.name)}</div>
-            <span class="badge badge-blue">${ROLE_LABELS[m.role] || m.role}</span>
+      if (!state.team.length) { box.innerHTML = '<div class="empty">لا يوجد أعضاء فريق بعد.</div>'; return; }
+
+      box.innerHTML = state.team.map(m => {
+        const isMgrRole = m.role === 'manager';
+        return `
+          <div class="item">
+            <div class="item-head">
+              <div>
+                <div class="item-title">${esc(m.name)}</div>
+                <span class="badge badge-blue">${ROLE_LABELS[m.role] || m.role}</span>
+                ${isMgrRole && m.can_view_finance ? '<span class="badge badge-green">صلاحية الحسابات ✅</span>' : ''}
+              </div>
+              ${isOwner() && m.role !== 'owner' && m.id !== state.user.id
+                ? `<button class="btn btn-danger" onclick="deleteTeamMember(${m.id})">حذف</button>`
+                : ''}
+            </div>
+            <div class="item-meta">✉️ ${esc(m.email)}</div>
+            ${isOwner() && isMgrRole ? `
+              <div class="item-actions">
+                <button class="btn btn-secondary btn-sm" onclick="toggleManagerFinance(${m.id}, ${!m.can_view_finance})">
+                  ${m.can_view_finance ? 'إلغاء صلاحية الحسابات' : 'منح صلاحية الحسابات 💰'}
+                </button>
+              </div>` : ''}
           </div>
-          <div class="item-meta">✉️ ${esc(m.email)}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    async function toggleManagerFinance(id, enable) {
+      try {
+        await apiFetch(`/api/auth/team/${id}/permissions`, {
+          method: 'PATCH',
+          body: JSON.stringify({ can_view_finance: enable })
+        });
+        showToast(enable ? 'تم منح صلاحية الحسابات للمدير' : 'تم إلغاء صلاحية الحسابات', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    async function deleteTeamMember(id) {
+      if (!confirm('هل تريد حذف هذا العضو من الفريق؟')) return;
+      try {
+        await apiFetch(`/api/auth/team/${id}`, { method: 'DELETE' });
+        showToast('تم حذف العضو', 'success');
+        loadAllData();
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     document.getElementById('teamForm').addEventListener('submit', async (e) => {
@@ -1163,15 +1652,15 @@
             name: document.getElementById('memberName').value.trim(),
             email: document.getElementById('memberEmail').value.trim(),
             password: document.getElementById('memberPassword').value,
-            role: document.getElementById('memberRole').value
+            role: document.getElementById('memberRole').value,
+            can_view_finance: document.getElementById('memberFinanceCheck').checked
           })
         });
         e.target.reset();
+        toggleTeamFinanceCheckbox();
         showToast('تم إضافة العضو للفريق', 'success');
         loadAllData();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     });
 
     // ---------- Generalized Delete & Options Modal ----------
@@ -1184,18 +1673,13 @@
         const msg = err.message || '';
         const isLinkedCustomer = resource === 'customers' && (err.status === 409 || msg.includes('مواقع'));
         const isLinkedSite = resource === 'sites' && (err.status === 409 || msg.includes('مصاعد'));
-
-        if (isLinkedCustomer || isLinkedSite) {
-          openDeleteModal(resource, id, label, msg);
-        } else {
-          showToast(msg || 'تعذر الحذف', 'error');
-        }
+        if (isLinkedCustomer || isLinkedSite) openDeleteModal(resource, id, label, msg);
+        else showToast(msg || 'تعذر الحذف', 'error');
       }
     }
 
     function openDeleteModal(resource, id, label, msg) {
       state.deleteTarget = { resource, id, label };
-
       const titleEl = document.getElementById('deleteModalTitle');
       const descEl = document.getElementById('deleteModalDesc');
       const detachBtn = document.getElementById('btnDeleteDetach');
@@ -1204,23 +1688,22 @@
 
       if (resource === 'customers') {
         titleEl.textContent = `حذف العميل: ${label}`;
-        descEl.textContent = msg || 'العميل مرتبط بمواقع مسجلة. اختار طريقة الحذف المناسبة:';
+        descEl.textContent = msg || 'العميل مرتبط بمواقع مسجلة. اختار طريقة الحذف:';
         detachBtn.textContent = 'حذف العميل فقط (مع إبقاء المواقع وفك ربطها)';
         cascadeBtn.textContent = 'حذف العميل وكل مواقعه ومصاعده';
         goChildBtn.textContent = 'فتح قسم المواقع للحذف يدويًا';
         goChildBtn.onclick = () => { closeDeleteModal(); switchTab('sites'); };
       } else {
         titleEl.textContent = `حذف الموقع: ${label}`;
-        descEl.textContent = msg || 'الموقع مرتبط بمصاعد مسجلة. اختار طريقة الحذف المناسبة:';
-        detachBtn.textContent = 'حذف الموقع فقط (مع إبقاء المصاعد وفك ربطها)';
-        cascadeBtn.textContent = 'حذف الموقع وكل مصاعده';
-        goChildBtn.textContent = 'فتح قسم المصاعد للحذف يدويًا';
+        descEl.textContent = msg || 'الموقع مرتبط بمصاعد مسجلة. اختار طريقة الحذف:';
+        detachBtn.textContent = 'حذف الموقع فقط (مع إبقاء سجلات الصيانة وفك ربطها)';
+        cascadeBtn.textContent = 'حذف الموقع وكل سجلات الصيانة المرتبطة به';
+        goChildBtn.textContent = 'فتح قسم الصيانة للحذف يدويًا';
         goChildBtn.onclick = () => { closeDeleteModal(); switchTab('elevators'); };
       }
 
       detachBtn.onclick = () => executeModalDelete('detach');
       cascadeBtn.onclick = () => executeModalDelete('cascade');
-
       document.getElementById('deleteModal').classList.add('open');
     }
 
@@ -1237,12 +1720,9 @@
         await apiFetch(`/api/${resource}/${id}?mode=${mode}`, { method: 'DELETE' });
         showToast('تم تنفيذ الحذف بنجاح', 'success');
         loadAllData();
-      } catch (err) {
-        showToast(err.message || 'تعذر تنفيذ الحذف', 'error');
-      }
+      } catch (err) { showToast(err.message || 'تعذر تنفيذ الحذف', 'error'); }
     }
 
-    // Start
     initView();
   </script>
 </body>

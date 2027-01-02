@@ -275,6 +275,24 @@ router.delete('/:id', requireAuth, requireRole('owner', 'admin', 'manager'), asy
       await client.query('UPDATE elevators SET customer_id = NULL WHERE customer_id = $1 AND company_id = $2', [req.params.id, req.user.company_id]);
     } else if (mode === 'cascade') {
       await client.query(
+        `UPDATE maintenance_tickets SET elevator_id = NULL
+         WHERE elevator_id IN (
+           SELECT id FROM elevators
+           WHERE (site_id IN (SELECT id FROM sites WHERE customer_id = $1 AND company_id = $2) OR customer_id = $1)
+             AND company_id = $2
+         ) AND company_id = $2`,
+        [req.params.id, req.user.company_id]
+      );
+      await client.query(
+        `DELETE FROM elevator_tasks
+         WHERE elevator_id IN (
+           SELECT id FROM elevators
+           WHERE (site_id IN (SELECT id FROM sites WHERE customer_id = $1 AND company_id = $2) OR customer_id = $1)
+             AND company_id = $2
+         ) AND company_id = $2`,
+        [req.params.id, req.user.company_id]
+      );
+      await client.query(
         `DELETE FROM elevators WHERE (site_id IN (SELECT id FROM sites WHERE customer_id = $1 AND company_id = $2) OR customer_id = $1) AND company_id = $2`,
         [req.params.id, req.user.company_id]
       );

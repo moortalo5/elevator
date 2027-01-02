@@ -3,6 +3,7 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import pool from './db/index.js';
+import bcrypt from 'bcryptjs';
 
 import authRoutes from './routes/auth.js';
 import customerRoutes from './routes/customers.js';

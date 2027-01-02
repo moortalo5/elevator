@@ -370,17 +370,34 @@ router.post(
   }
 );
 
-// Delete maintenance record
+// Delete maintenance record safely
 router.delete('/:id', requireAuth, requireRole('owner', 'admin', 'manager'), async (req, res) => {
+  const client = await pool.connect();
   try {
-    const result = await pool.query(
+    await client.query('BEGIN');
+    await client.query(
+      'UPDATE maintenance_tickets SET elevator_id = NULL WHERE elevator_id = $1 AND company_id = $2',
+      [req.params.id, req.user.company_id]
+    );
+    await client.query(
+      'DELETE FROM elevator_tasks WHERE elevator_id = $1 AND company_id = $2',
+      [req.params.id, req.user.company_id]
+    );
+    const result = await client.query(
       'DELETE FROM elevators WHERE id = $1 AND company_id = $2 RETURNING id',
       [req.params.id, req.user.company_id]
     );
-    if (!result.rows.length) return res.status(404).json({ error: 'السجل غير موجود' });
+    if (!result.rows.length) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: 'السجل غير موجود' });
+    }
+    await client.query('COMMIT');
     res.json({ deleted: true });
   } catch (err) {
+    await client.query('ROLLBACK');
     res.status(500).json({ error: err.message });
+  } finally {
+    client.release();
   }
 });
 
